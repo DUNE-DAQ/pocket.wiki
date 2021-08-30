@@ -1,4 +1,4 @@
-BEWARE: these instructions require sudo rights
+BEWARE: At least one step of these instructions require sudo rights, specifically the firewall configuration.
 
 ## Getting started
 
