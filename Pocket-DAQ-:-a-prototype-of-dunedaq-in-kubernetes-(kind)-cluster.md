@@ -1,3 +1,5 @@
+BEWARE: these instructions require sudo rights
+
 ## Getting started
 
 ```sh
