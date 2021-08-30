@@ -8,7 +8,7 @@ cd pocket-daq
 HERE=$PWD
 ```
 
-## Prepare a daq workarea with new restcmd
+## Prepare a daq workarea with k8s compliant restcmd
 ```sh
 cd $HERE
 source  /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
