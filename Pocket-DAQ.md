@@ -1,3 +1,5 @@
+*A prototype of dunedaq running in a kubernetes (kind) cluster*
+
 BEWARE: At least one step of these instructions require sudo rights, specifically the firewall configuration.
 
 ## Getting started
@@ -8,7 +10,8 @@ cd pocket-daq
 HERE=$PWD
 ```
 
-## Prepare a daq workarea with k8s compliant restcmd
+## Prepare a daq workarea with modified `restcmd`
+This version of `restcmd` allows sending the command notification to a different host from the sender.
 ```sh
 cd $HERE
 source  /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
@@ -24,6 +27,7 @@ dbt-build.sh
 
 ## Install nanorc
 (for later use)
+This version of `nanorc` is modified to interface to the `kind` control plane to manage the daq processes.
 ```sh
 pip install https://github.com/DUNE-DAQ/nanorc/archive/thea/k8s.tar.gz
 ```
@@ -94,7 +98,6 @@ and tweak the `boot.json` environment section to point `erskafka` to the right p
         "DUNEDAQ_ERS_STREAM_LIBS": "erskafka",
         "DUNEDAQ_ERS_VERBOSITY_LEVEL": "getenv:1",
         "DUNEDAQ_ERS_WARNING": "erstrace,throttle,lstdout,erskafka(kafka-svc.kafka-kraft:9092)",
-        "DUNEDAQ_PARTITION": "dunedaq-0"
     },
 ```
 
@@ -103,7 +106,7 @@ and tweak the `boot.json` environment section to point `erskafka` to the right p
 `nanorc mdapp_4proc`
 
 ```
-shonky rc> boot
+shonky rc> boot -p my-partition
 [17:03:34] INFO     Resolving the kind gateway
            INFO     kind network gateway: 172.19.0.1
            INFO     Creating p0 namespace
@@ -124,7 +127,8 @@ shonky rc> boot
 └──────────┴─────────────┴───────┴───────┴──────────┴────────────────┘
 ```
 
-The pods will take some time to come up. `nanorc` is not yet capable of if pods are up an running automatically. Use `status` or check the pocket dashboard on `localhost:31001`.
+The pods will take some time to come up. `nanorc` queries the control plane and waits for the application to open the command port (3333).
+The scheduling of the applications can be followed on the pocket dashboard at `http://localhost:31001`.
 
 After a while, status should report...
 ```
