@@ -7,13 +7,13 @@ BEWARE: At least one step of these instructions require sudo rights, specificall
 ```sh
 mkdir pocket-daq
 cd pocket-daq
-HERE=$PWD
+POCKDAQDIR=$PWD
 ```
 
 ## Prepare a daq workarea with modified `restcmd`
 This version of `restcmd` allows sending the command notification to a different host from the sender.
 ```sh
-cd $HERE
+cd $POCKDAQDIR
 source  /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
 setup_dbt dunedaq-v2.8.0
 dbt-create.sh dunedaq-v2.8.0 dunedaq-k8s
@@ -36,7 +36,7 @@ pip install https://github.com/DUNE-DAQ/nanorc/archive/thea/k8s.tar.gz
 ## Create the daq_application docker image
 ```sh
 # Back to `pocket-daq`
-cd $HERE
+cd $POCKDAQDIR
 git clone https://github.com/DUNE-DAQ/pocket.git -b thea/daq_application
 
 cd pocket/images/daq_application/cvmfs_import
@@ -49,7 +49,7 @@ Time to start the cluster....
 
 ```sh
 # Start the cluster
-cd $HERE/pocket
+cd $POCKDAQDIR/pocket
 SERVICES=opmon,ers make setup.local
 
 # Load the new docker image into the cluster
@@ -83,7 +83,7 @@ sudo firewall-cmd --reload
 ## Generate a mdapp configuration
 
 ```sh
-cd $HERE/dunedaq-k8s
+cd $POCKDAQDIR/dunedaq-k8s
 python -m minidaqapp.nanorc.mdapp_multiru_gen mdapp_4proc
 ```
 
