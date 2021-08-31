@@ -147,3 +147,5 @@ At that point `init` can be issued.
 
 At that point a few informational `ers` issues should appear on both Grafana and the ERS issue collector.
 
+*Note*: don't forget to set the correct partition name in the dunedaq grafana dashboard to be able to see the ers issue flowing in.
+
