@@ -41,8 +41,9 @@ git clone https://github.com/DUNE-DAQ/pocket.git -b thea/daq_application
 
 cd pocket/images/daq_application/cvmfs_import
 
-# Builds a docker image importing the `dunedaq-k8s` area
+# Builds a docker image importing the `dunedaq-k8s` dbt work area
 ./build.sh ../../../../dunedaq-k8s
+
 ```
 Now the image `pocket-daq:v0.1.0` image should have been created.
 Time to start the cluster....
@@ -51,25 +52,23 @@ Time to start the cluster....
 # Start the cluster
 cd $POCKDAQDIR/pocket
 SERVICES=opmon,ers make setup.local
-```
-
-*NOTE*: don't forget to initialize the `ers` database at `http://localhost:30080` before moving on. Navigate to the ERS address in a web browser and click "Apply Migrations", then reload.
 
 # Make your shell use binaries (`kubectl`, ...) that pocket ships with
-```bash
 eval $(make env)
-```
 
-# Load the new docker image into the cluster
+# Load the new docker image into the cluster registry
 kind load docker-image pocket-daq-cvmfs:v0.1.0 --name pocketdune
 ```
+
+*NOTE 1*: The `pocket-daq` image needs to be reloaded every time the cluster is restarted.  
+*NOTE 2*: don't forget to initialize the `ers` database at `http://localhost:30080` before moving on. Navigate to the ERS address in a web browser and click "Apply Migrations", then reload.
 
 ## Networking
 
 The firewall needs to be tweaked to allow the daq apps to report status changes back to `nanorc`
 
 Use `docker network ls` to find the network named `kind`
-```
+```txt
 --(~)--> docker network ls
 NETWORK ID          NAME                DRIVER              SCOPE
 71246ea5c5d7        bridge              bridge              local
@@ -81,7 +80,7 @@ NETWORK ID          NAME                DRIVER              SCOPE
 The `ID` should match a bridge network interface on the host called something like `br-<id>` in `ifconfig`.
 Find it and use the following command to put it in the trusted zone.
 
-```bash
+```sh
 sudo firewall-cmd --permanent --zone=trusted --change-interface=br-7fa13261749f
 sudo firewall-cmd --reload
 ```
