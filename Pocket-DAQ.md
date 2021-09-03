@@ -51,6 +51,7 @@ Time to start the cluster....
 # Start the cluster
 cd $POCKDAQDIR/pocket
 SERVICES=opmon,ers make setup.local
+```
 
 *NOTE*: don't forget to initialize the `ers` database at `http://localhost:30080` before moving on. Navigate to the ERS address in a web browser and click "Apply Migrations", then reload.
 
