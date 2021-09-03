@@ -58,6 +58,11 @@ kind load docker-image pocket-daq-cvmfs:v0.1.0 --name pocketdune
 
 *NOTE*: don't forget to initialize the `ers` database at `localhost:30080` before moving on.
 
+# Make your shell use binaries (`kubectl`, ...) that pocket ships with
+```bash
+eval $(make env)
+```
+
 ## Networking
 
 The firewall needs to be tweaked to allow the daq apps to report status changes back to `nanorc`
