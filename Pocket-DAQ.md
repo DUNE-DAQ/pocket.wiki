@@ -53,7 +53,7 @@ Time to start the cluster....
 cd $POCKDAQDIR/pocket
 SERVICES=opmon,ers make setup.local
 
-# Make your shell use binaries (`kubectl`, ...) that pocket ships with
+## Make your shell use binaries (`kubectl`, ...) that pocket ships with
 eval $(make env)
 
 # Load the new docker image into the cluster registry
@@ -154,3 +154,12 @@ At that point a few informational `ers` issues should appear on both Grafana and
 
 *Note*: don't forget to set the correct partition name in the dunedaq grafana dashboard to be able to see the ers issue flowing in.
 
+# Destroying the cluster
+
+To destroy when you are finished, run 
+
+```bash
+$ make destroy.local
+```
+
+This will delete the cluster entirely, along with any state.
