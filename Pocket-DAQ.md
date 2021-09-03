@@ -52,15 +52,15 @@ Time to start the cluster....
 cd $POCKDAQDIR/pocket
 SERVICES=opmon,ers make setup.local
 
-# Load the new docker image into the cluster
-kind load docker-image pocket-daq-cvmfs:v0.1.0 --name pocketdune
-```
-
-*NOTE*: don't forget to initialize the `ers` database at `localhost:30080` before moving on.
+*NOTE*: don't forget to initialize the `ers` database at `http://localhost:30080` before moving on. Navigate to the ERS address in a web browser and click "Apply Migrations", then reload.
 
 # Make your shell use binaries (`kubectl`, ...) that pocket ships with
 ```bash
 eval $(make env)
+```
+
+# Load the new docker image into the cluster
+kind load docker-image pocket-daq-cvmfs:v0.1.0 --name pocketdune
 ```
 
 ## Networking
