@@ -65,7 +65,7 @@ kind load docker-image pocket-daq-cvmfs:v0.1.0 --name pocketdune
 
 ## Networking
 
-The firewall needs to be tweaked to allow the daq apps to report status changes back to `nanorc`
+If a firewall is running, it needs to be tweaked to allow the daq apps to report status changes back to `nanorc`
 
 Use `docker network ls` to find the network named `kind`
 ```txt
@@ -84,6 +84,8 @@ Find it and use the following command to put it in the trusted zone.
 sudo firewall-cmd --permanent --zone=trusted --change-interface=br-7fa13261749f
 sudo firewall-cmd --reload
 ```
+
+If firewalld is not running, the above command is not needed.
 
 ## Generate a mdapp configuration
 
