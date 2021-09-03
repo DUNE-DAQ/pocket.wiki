@@ -154,7 +154,7 @@ At that point a few informational `ers` issues should appear on both Grafana and
 
 *Note*: don't forget to set the correct partition name in the dunedaq grafana dashboard to be able to see the ers issue flowing in.
 
-# Destroying the cluster
+## Destroying the cluster
 
 To destroy when you are finished, run 
 
