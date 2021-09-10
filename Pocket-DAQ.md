@@ -104,7 +104,7 @@ and tweak the `boot.json` environment section to point `erskafka` to the right p
         "DUNEDAQ_ERS_INFO": "erstrace,throttle,lstdout,erskafka(kafka-svc.kafka-kraft:9092)",
         "DUNEDAQ_ERS_STREAM_LIBS": "erskafka",
         "DUNEDAQ_ERS_VERBOSITY_LEVEL": "getenv:1",
-        "DUNEDAQ_ERS_WARNING": "erstrace,throttle,lstdout,erskafka(kafka-svc.kafka-kraft:9092)"
+        "DUNEDAQ_ERS_WARNING": "erstrace,throttle,lstdout,erskafka(kafka-svc.kafka-kraft:9092)",
     },
 ```
 
