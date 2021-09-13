@@ -61,7 +61,6 @@ kind load docker-image pocket-daq-cvmfs:v0.1.0 --name pocketdune
 ```
 
 *NOTE 1*: The `pocket-daq` image needs to be reloaded every time the cluster is restarted.  
-*NOTE 2*: don't forget to initialize the `ers` database before moving on. Navigate to the ERS address - `http://localhost:30080` - in a web browser and click "Apply Migrations", then reload.
 
 ## Networking
 
