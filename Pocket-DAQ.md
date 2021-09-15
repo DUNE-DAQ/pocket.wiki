@@ -94,19 +94,13 @@ cd $POCKDAQDIR/dunedaq-k8s
 python -m minidaqapp.nanorc.mdapp_multiru_gen mdapp_4proc
 ```
 
-and tweak the `boot.json` environment section to point `erskafka` to the right place and set the partition name.
+and tweak the `boot.json` environment section to point `erskafka` to the right place.
 
 ```json
-    "env": {
-        "DUNEDAQ_ERS_DEBUG_LEVEL": "getenv:-1",
-        "DUNEDAQ_ERS_ERROR": "erstrace,throttle,lstdout,erskafka(kafka-svc.kafka-kraft:9092)",
-        "DUNEDAQ_ERS_FATAL": "erstrace,lstdout,erskafka(kafka-svc.kafka-kraft:9092)",
-        "DUNEDAQ_ERS_INFO": "erstrace,throttle,lstdout,erskafka(kafka-svc.kafka-kraft:9092)",
-        "DUNEDAQ_ERS_STREAM_LIBS": "erskafka",
-        "DUNEDAQ_ERS_VERBOSITY_LEVEL": "getenv:1",
-        "DUNEDAQ_ERS_WARNING": "erstrace,throttle,lstdout,erskafka(kafka-svc.kafka-kraft:9092)",
-    },
+cp -p mdapp_4proc/boot.json mdapp_4proc/boot.json.orig
+sed -i 's/erstrace,throttle,lstdout/erstrace,throttle,lstdout,erskafka(kafka-svc.kafka-kraft:9092)/' mdapp_4proc/boot.json
 ```
+
 
 ## FINALLY
 
