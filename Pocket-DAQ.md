@@ -31,6 +31,7 @@ dbt-build.sh
 This version of `nanorc` is modified to interface to the `kind` control plane to manage the daq processes.
 ```sh
 pip install -U https://github.com/DUNE-DAQ/nanorc/archive/thea/k8s.tar.gz
+# in some environments, you may need to, for example: export HTTPS_PROXY=http://np04-webgw1.cern.ch:3128
 ```
 
 
