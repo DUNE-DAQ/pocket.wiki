@@ -20,7 +20,7 @@ dbt-create.sh dunedaq-v2.8.0 dunedaq-k8s
 cd dunedaq-k8s
 cd sourcecode
 git clone https://github.com/DUNE-DAQ/restcmd.git -b thea/k8s
-# you may have better results with: git clone ssh://git@github.com/DUNE-DAQ/restcmd.git -b thea/k8s
+# in some environments, you may need to, for example: export HTTPS_PROXY=http://np04-webgw1.cern.ch:3128
 cd ..
 dbt-workarea-env
 dbt-build.sh
