@@ -158,7 +158,7 @@ cd $POCKDAQDIR/dunedaq-k8s
 python -m minidaqapp.nanorc.mdapp_multiru_gen mdapp_4proc
 ```
 
-and tweak the `boot.json` environment section to point `erskafka` to the right place and set the partition name.
+and tweak the `boot.json` environment section to point `erskafka` to the right place.
 
 ```json
     "env": {
