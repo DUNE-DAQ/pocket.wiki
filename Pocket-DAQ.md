@@ -15,18 +15,9 @@ POCKDAQDIR=$PWD
 
 ## Prepare a daq workarea with modified `restcmd`
 
-<details><summary>Enabling the NP04 web proxy...</summary>
-
-The `git clone` in this block of instructions may need the web proxy to be set in your environment, as might the next set of steps (the `pip install` of the special version of _nanorc_).  Here is the command to do that:
-
-```
-source ~np04daq/bin/web_proxy.sh
-```
-
-</details>
-
 This version of `restcmd` allows sending the command notification to a different host from the sender.
 ```sh
+source ~np04daq/bin/web_proxy.sh
 cd $POCKDAQDIR
 source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
 setup_dbt dunedaq-v2.8.0
@@ -58,12 +49,15 @@ dbt-workarea-env
 (for later use)
 This version of `nanorc` is modified to interface to the `kind` control plane to manage the daq processes.
 ```sh
+source ~np04daq/bin/web_proxy.sh  # if not already done
 pip install -U https://github.com/DUNE-DAQ/nanorc/archive/thea/k8s.tar.gz
 ```
 
 
 ## Create the daq_application docker image
 ```sh
+source ~np04daq/bin/web_proxy.sh  # if not already done
+
 # Back to `pocket-daq`
 cd $POCKDAQDIR
 git clone https://github.com/DUNE-DAQ/pocket.git -b thea/daq_application
@@ -78,6 +72,8 @@ Now the image `pocket-daq:v0.1.0` image should have been created.
 Time to start the cluster....
 
 ```sh
+source ~np04daq/bin/web_proxy.sh  # if not already done
+
 # Start the cluster
 cd $POCKDAQDIR/pocket
 SERVICES=opmon,ers make setup.local
@@ -99,13 +95,14 @@ kind load docker-image pocket-daq-cvmfs:v0.1.0 --name pocketdune
 ```sh
 cd <MyTopDir>/pocket-daq
 POCKDAQDIR=$PWD
+source ~np04daq/bin/web_proxy.sh  # if not already done
 cd $POCKDAQDIR/pocket
 SERVICES=opmon,ers make setup.local
 eval $(make env)
 kind load docker-image pocket-daq-cvmfs:v0.1.0 --name pocketdune
 ```
 
-**Please Note** that the startup of the cluster a second time, or at least the successful loading of the web pages described below, can take a _long_ time.  Up to 10 minutes.  [Kurt note:  I'm not sure that I completely believe this yet, but it seems that enabling the web proxy before running these commands improves the chances that I'll be able to open the web pages associated with the 'services'...]
+**Please Note** that the startup of the cluster a second time, or at least the successful loading of the web pages described below, can take a _long_ time.  Up to 10 minutes.  
 
 </details>
 
