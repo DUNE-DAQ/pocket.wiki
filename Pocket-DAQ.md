@@ -226,6 +226,10 @@ At that point a few informational `ers` issues should appear on both Grafana and
 
 *Note*: don't forget to set the correct partition name in the dunedaq grafana dashboard to be able to see the ers issue flowing in.
 
+At the moment, `init` is as far as we can get.  The next step of configuring the system (`conf`) will not currently work because we are still working on cataloguing the network ports that are needed for the various DAQ applications and then hacking _nanorc_ to open them in the cluster containers.
+
+In the absence of being able to run `conf`, all we can do is shut down the system with the `terminate` command in _nanorc_.
+
 ## Destroying the cluster
 
 To destroy when you are finished, run 
@@ -236,3 +240,5 @@ make destroy.local
 ```
 
 This will delete the cluster entirely, along with any state.
+
+Please note that if you get logged out of your shell window on the np04daq cluster before you run these steps, you can log back in and run them, without having to re-do any of the steps from earlier sections of these instructions.
