@@ -241,4 +241,4 @@ make destroy.local
 
 This will delete the cluster entirely, along with any state.
 
-Please note that if you get logged out of your shell window on the np04daq cluster before you run these steps, you can log back in and run them, without having to re-do any of the steps from earlier sections of these instructions.
+Please note that if you get logged out of your shell window on the np04daq cluster before you run these steps to destroy the cluster, you can log back in and run them without having to re-do any of the steps from earlier sections of these instructions.
