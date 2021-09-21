@@ -30,7 +30,7 @@ dbt-workarea-env
 dbt-build.sh
 ```
 
-<details><summary>Steps for re-setting up this 'dunedaq-k8s' software area when you come back to it later</summary>
+<details><summary>Steps for re-setting up this `dunedaq-k8s` software area when you come back to it later</summary>
 
 ...for example, after you have logged out and logged back in...
 
