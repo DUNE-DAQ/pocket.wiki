@@ -86,7 +86,7 @@ kind load docker-image pocket-daq-cvmfs:v0.1.0 --name pocketdune
 ```
 
 *NOTE 1*: The `pocket-daq` image needs to be reloaded every time the cluster is restarted.  
-*NOTE 2*: don't forget to initialize the `ers` database before moving on. Navigate to the ERS address - `http://<pocket hostname>:30080` - in a web browser, click "Apply Migrations", then reload.
+*NOTE 2*: `kafka` takes a while to come up. No messages will appear on daqerrordisplay or on the grafana dashboard until the broker is operational. The pod status can be monitored on the dashboard or by running `kubectl get -A pod`
 
 <details><summary>Steps to re-start the cluster when you come back to this 'pocket' software area later</summary>
 
