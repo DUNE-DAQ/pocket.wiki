@@ -152,7 +152,7 @@ where `<host>` is something like `np04-srv-024`.
 
 ```sh
 cd $POCKDAQDIR/dunedaq-k8s
- python -m minidaqapp.nanorc.mdapp_multiru_gen --host-df dataflow --host-ru ruemu0 --host-trigger trigger --host-hsi hsi -d /dunedaq/pocket/frames.bin -o /dunedaq/pocket/ -s 10 --opmon-impl pocket  --ers-impl pocket mdapp_4proc_pocket-daq```
+python -m minidaqapp.nanorc.mdapp_multiru_gen --host-df dataflow --host-ru ruemu0 --host-trigger trigger --host-hsi hsi -d /dunedaq/pocket/frames.bin -o /dunedaq/pocket/ -s 10 --opmon-impl pocket  --ers-impl pocket mdapp_4proc_pocket-daq```
 
 and tweak the `boot.json` environment section to point `erskafka` to the right place.
 
