@@ -181,6 +181,15 @@ sed -i 's/erstrace,throttle,lstdout\"/erstrace,throttle,lstdout,erskafka(kafka-s
 
 </details>
 
+AND download `frames.bin` into `pocket/share`.
+
+```
+curl -o ${POCKDAQDIR}/pocket/share/frames.bin -O https://cernbox.cern.ch/index.php/s/7qNnuxD8igDOVJT/download
+```
+
+`pocket/share` is mounted on `daq_application` containers as `/dunedaq/pocket`, where the `ruemu` application is instructed to load the raw data file from. 
+
+
 ## FINALLY
 
 `nanorc mdapp_4proc`
@@ -223,15 +232,9 @@ After a while, status should report...
 └──────────┴─────────────┴───────┴───────┴──────────┴────────────────┘
 ```
 
-At that point `init` can be issued.
+At that point `init`, `conf`, `start` can be issued.
 
-At that point a few informational `ers` issues should appear on both Grafana and the ERS issue collector.  [Kurt note: I haven't seen these yet, and my understanding is that this is an issue that is being investigated.]
-
-*Note*: don't forget to set the correct partition name in the dunedaq grafana dashboard to be able to see the ers issue flowing in.
-
-At the moment, `init` is as far as we can get.  The next step of configuring the system (`conf`) will not currently work because we are still working on cataloguing the network ports that are needed for the various DAQ applications and then hacking _nanorc_ to open them in the cluster containers.
-
-In the absence of being able to run `conf`, all we can do is shut down the system with the `terminate` command in _nanorc_.
+*Note*: don't forget to choose the correct partition name in the dunedaq grafana dashboard to be able to see the ers issue flowing in.
 
 ## Destroying the cluster
 
