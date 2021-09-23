@@ -177,7 +177,7 @@ and tweak the `boot.json` environment section to point `erskafka` to the right p
 
 ```bash
 cp -p mdapp_4proc/boot.json mdapp_4proc/boot.json.orig
-sed -i 's/erstrace,throttle,lstdout\"/erstrace,throttle,lstdout,erskafka(kafka-svc.kafka-kraft:9092)\"/' mdapp_4proc/boot.json
+sed -i 's/erstrace,throttle,lstdout.*\"/erstrace,throttle,lstdout,erskafka(kafka-svc.kafka-kraft:9092)\"/' mdapp_4proc/boot.json
 # How to add USER?
 ```
 
