@@ -25,7 +25,7 @@ dbt-create.sh dunedaq-v2.8.0 dunedaq-k8s
 cd dunedaq-k8s
 cd sourcecode
 git clone https://github.com/DUNE-DAQ/restcmd.git -b thea/k8s
-git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop
+git clone https://github.com/DUNE-DAQ/dfmodules.git -b v2.2.2
 cd ..
 dbt-workarea-env
 dbt-build.sh
@@ -195,7 +195,7 @@ curl -o ${POCKDAQDIR}/pocket/share/frames.bin -O https://cernbox.cern.ch/index.p
 ## FINALLY
 
 ```
-source ~np04daq/bin/web_proxy.sh -u  # un-set the proxy, if needed (note a "-u" argument is provided to the script)
+source ~np04daq/bin/web_proxy.sh -u  # un-set the proxy, if needed (note that a "-u" argument is provided to the script)
 nanorc mdapp_4proc
 ```
 
