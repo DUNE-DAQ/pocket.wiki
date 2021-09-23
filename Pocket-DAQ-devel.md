@@ -194,7 +194,10 @@ curl -o ${POCKDAQDIR}/pocket/share/frames.bin -O https://cernbox.cern.ch/index.p
 
 ## FINALLY
 
-`nanorc mdapp_4proc`
+```
+source ~np04daq/bin/web_proxy.sh -u  # un-set the proxy, if needed (note a "-u" argument is provided to the script)
+nanorc mdapp_4proc
+```
 
 ```
 shonky rc> boot -p my-partition
