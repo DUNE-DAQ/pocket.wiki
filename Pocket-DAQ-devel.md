@@ -25,6 +25,7 @@ dbt-create.sh dunedaq-v2.8.0 dunedaq-k8s
 cd dunedaq-k8s
 cd sourcecode
 git clone https://github.com/DUNE-DAQ/restcmd.git -b thea/k8s
+git clone https://github.com/DUNE-DAQ/dfmodules.git -b develop
 cd ..
 dbt-workarea-env
 dbt-build.sh
@@ -152,7 +153,8 @@ where `<host>` is something like `np04-srv-024`.
 
 ```sh
 cd $POCKDAQDIR/dunedaq-k8s
-python -m minidaqapp.nanorc.mdapp_multiru_gen --host-df dataflow --host-ru ruemu0 --host-trigger trigger --host-hsi hsi -d /dunedaq/pocket/frames.bin -o /dunedaq/pocket/ -s 10 --opmon-impl pocket  --ers-impl pocket mdapp_4proc```
+python -m minidaqapp.nanorc.mdapp_multiru_gen --host-df dataflow --host-ru ruemu0 --host-trigger trigger --host-hsi hsi -d /dunedaq/pocket/frames.bin -o /dunedaq/pocket/ -s 10 --opmon-impl pocket  --ers-impl pocket mdapp_4proc
+```
 
 and tweak the `boot.json` environment section to point `erskafka` to the right place.
 
