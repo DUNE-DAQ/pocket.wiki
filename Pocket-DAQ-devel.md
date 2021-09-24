@@ -87,7 +87,7 @@ kind load docker-image pocket-daq-cvmfs:v0.1.0 --name pocketdune
 ```
 
 *NOTE 1*: The `pocket-daq` image needs to be reloaded every time the cluster is restarted.  
-*NOTE 2*: `kafka` takes a while to come up. No messages will appear on daqerrordisplay or on the grafana dashboard until the broker is operational. The pod status can be monitored on the dashboard or by running `kubectl get -A pod`
+*NOTE 2*: `kafka` takes a while to come up. No messages will appear on daqerrordisplay or on the grafana dashboard until the broker is operational. The pod status can be monitored on the dashboard or by running `kubectl get -A pod`.  Pod logs can be examined by running `kubectl logs <podname> --namespace=<namespace_name>`.
 
 <details><summary>Steps to re-start the cluster when you come back to this 'pocket' software area later</summary>
 
@@ -172,13 +172,46 @@ and tweak the `boot.json` environment section to point `erskafka` to the right p
 
 ```
 
-
-<details><summary>Here are some bash commands that will make this edit for you</summary>
+<details><summary>Here is a bash command that will make this edit for you</summary>
 
 ```bash
 cp -p mdapp_4proc/boot.json mdapp_4proc/boot.json.orig
 sed -i 's/erstrace,throttle,lstdout.*\"/erstrace,throttle,lstdout,erskafka(kafka-svc.kafka-kraft:9092)\"/' mdapp_4proc/boot.json
 # How to add USER?
+```
+
+</details>
+
+and tweak the `boot.json` environment section to point the opmon `INFO_SVC` to the right place.
+
+```json
+        "daq_application": {
+            "cmd": [
+                "CMD_FAC=rest://localhost:${APP_PORT}",
+                "INFO_SVC=influx://influxdb.monitoring:8086/write?db=influxdb",
+                "cd ${APP_WD}",
+                "daq_application --name ${APP_NAME} -c ${CMD_FAC} -i ${INFO_SVC}"
+            ],
+            ...
+        },
+        "daq_application_ups": {
+            "cmd": [
+                "CMD_FAC=rest://localhost:${APP_PORT}",
+                "INFO_SVC=influx://influxdb.monitoring:8086/write?db=influxdb",
+                "cd ${DBT_AREA_ROOT}",
+                "source dbt-env.sh",
+                "dbt-workarea-env",
+                "cd ${APP_WD}",
+                "daq_application --name ${APP_NAME} -c ${CMD_FAC} -i ${INFO_SVC}"
+            ],
+            ...
+        }
+```
+
+<details><summary>Here is a bash command that will make this edit for you</summary>
+
+```bash
+sed -i 's,influx://127.0.0.1:31002,influx://influxdb.monitoring:8086,' mdapp_4proc/boot.json
 ```
 
 </details>
