@@ -182,7 +182,7 @@ sed -i 's/erstrace,throttle,lstdout.*\"/erstrace,throttle,lstdout,erskafka(kafka
 
 </details>
 
-and tweak the `boot.json` environment section to point the opmon `INFO_SVC` to the right place.
+and tweak the `boot.json` daq_application sections to point the opmon `INFO_SVC` settings to the right place.
 
 ```json
         "daq_application": {
