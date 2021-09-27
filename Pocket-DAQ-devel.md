@@ -87,7 +87,7 @@ kind load docker-image pocket-daq-cvmfs:v0.1.0 --name pocketdune
 ```
 
 *NOTE 1*: The `pocket-daq` image needs to be reloaded every time the cluster is restarted.  
-*NOTE 2*: `kafka` takes a while to come up. No messages will appear on daqerrordisplay or on the grafana dashboard until the broker is operational. The pod status can be monitored on the dashboard or by running `kubectl get -A pod`.  Pod logs can be examined by running `kubectl logs <podname> --namespace=<namespace_name>`.
+*NOTE 2*: `kafka` takes a while to come up. No messages will appear on daqerrordisplay or on the grafana dashboard until the broker is operational. The pod status can be monitored on the dashboard or by running `kubectl get -A pod`.  Pod logs can be examined by running `kubectl logs <podname> --namespace=<namespace_name>`.  More detail on the status of a pod can be obtained using `kubectl describe pod/<podname> --namespace=<namespace_name>`.
 
 <details><summary>Steps to re-start the cluster when you come back to this 'pocket' software area later</summary>
 
@@ -260,7 +260,7 @@ shonky rc> boot -p my-partition
 ```
 
 The pods will take some time to come up. `nanorc` queries the control plane and waits for the application to open the command port (3333).
-The scheduling of the applications can be followed on the pocket dashboard at `http://localhost:31001`.
+The scheduling of the applications can be followed on the pocket dashboard at `http://localhost:31001`.  (On the dashboard, you will need to specify your partition name in the combobox at the top of the page.  Once you do that, clicking on "Pods" underneath "Workloads" should show the `daq_application` pods.)
 
 After a while, status should report...
 ```
