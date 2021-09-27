@@ -61,8 +61,7 @@ source ~np04daq/bin/web_proxy.sh  # if not already done
 
 # Back to `pocket-daq`
 cd $POCKDAQDIR
-git clone https://github.com/DUNE-DAQ/pocket.git -b thea/daqapp-dev
-
+git clone https://github.com/DUNE-DAQ/pocket.git -b thea/daq_application
 cd pocket/images/daq_application/cvmfs_import
 
 # Builds a docker image importing the `dunedaq-k8s` dbt work area
