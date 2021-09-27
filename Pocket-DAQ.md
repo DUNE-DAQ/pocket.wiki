@@ -51,7 +51,7 @@ dbt-workarea-env
 This version of `nanorc` is modified to interface to the `kind` control plane to manage the daq processes.
 ```sh
 source ~np04daq/bin/web_proxy.sh  # if not already done
-pip install -U https://github.com/DUNE-DAQ/nanorc/archive/thea/k8s-dev.tar.gz
+pip install -U https://github.com/DUNE-DAQ/nanorc/archive/thea/k8s.tar.gz
 ```
 
 
