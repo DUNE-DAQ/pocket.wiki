@@ -101,6 +101,11 @@ cd $POCKDAQDIR/pocket
 SERVICES=cvmfs,opmon,ers make setup.local
 eval $(make env)
 kind load docker-image pocket-daq-cvmfs:v0.1.0 --name pocketdune
+
+# (OR, the following if the cluster is already running)
+
+cd $POCKDAQDIR/pocket
+eval $(make env)
 ```
 
 **Please Note** that the startup of the cluster a second time, or at least the successful loading of the web pages described below, can take a _long_ time.  Up to 10 minutes.  
