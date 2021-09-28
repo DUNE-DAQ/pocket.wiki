@@ -232,7 +232,6 @@ curl -o ${POCKDAQDIR}/pocket/share/frames.bin -O https://cernbox.cern.ch/index.p
 ## FINALLY
 
 ```
-source ~np04daq/bin/web_proxy.sh -u  # un-set the proxy, if needed (note that a "-u" argument is provided to the script)
 nanorc mdapp_4proc
 ```
 
@@ -259,7 +258,7 @@ shonky rc> boot -p my-partition
 ```
 
 The pods will take some time to come up. `nanorc` queries the control plane and waits for the application to open the command port (3333).
-The scheduling of the applications can be followed on the pocket dashboard at `http://localhost:31001`.  (On the dashboard, you will need to specify your partition name in the combobox at the top of the page.  Once you do that, clicking on "Pods" underneath "Workloads" should show the `daq_application` pods.)
+The scheduling of the applications can be followed on the pocket dashboard at `http://localhost:31001`.  (On the dashboard, it is helpful to change the namespace selection at the top of the page from "default" to "All namespaces". With this, it is easier to find the pods associated with your partition.)
 
 After a while, status should report...
 ```
