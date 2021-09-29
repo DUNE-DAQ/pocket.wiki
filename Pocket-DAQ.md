@@ -26,6 +26,7 @@ cd dunedaq-k8s
 cd sourcecode
 git clone https://github.com/DUNE-DAQ/restcmd.git -b thea/k8s
 git clone https://github.com/DUNE-DAQ/dfmodules.git -b v2.2.2
+git clone https://github.com/DUNE-DAQ/minidaqpp.git -b thea/k8s
 cd ..
 dbt-workarea-env
 dbt-build.sh
@@ -159,66 +160,6 @@ where `<host>` is something like `np04-srv-024`.
 cd $POCKDAQDIR/dunedaq-k8s
 python -m minidaqapp.nanorc.mdapp_multiru_gen --host-df dataflow --host-ru ruemu0 --host-trigger trigger --host-hsi hsi -d /dunedaq/pocket/frames.bin -o /dunedaq/pocket/ -s 10 --opmon-impl pocket  --ers-impl pocket mdapp_4proc
 ```
-
-and tweak the `boot.json` environment section to point `erskafka` to the right place.
-
-```json
-    "env": {
-        "DUNEDAQ_ERS_DEBUG_LEVEL": "getenv:-1",
-        "DUNEDAQ_ERS_ERROR": "erstrace,throttle,lstdout,erskafka(kafka-svc.kafka-kraft:9092)",
-        "DUNEDAQ_ERS_FATAL": "erstrace,lstdout,erskafka(kafka-svc.kafka-kraft:9092)",
-        "DUNEDAQ_ERS_INFO": "erstrace,throttle,lstdout,erskafka(kafka-svc.kafka-kraft:9092)",
-        "DUNEDAQ_ERS_STREAM_LIBS": "erskafka",
-        "DUNEDAQ_ERS_VERBOSITY_LEVEL": "getenv:1",
-        "DUNEDAQ_ERS_WARNING": "erstrace,throttle,lstdout,erskafka(kafka-svc.kafka-kraft:9092)",
-        "USER": "getenv"
-    }
-
-```
-
-<details><summary>Here is a bash command that will make this edit for you</summary>
-
-```bash
-cp -p mdapp_4proc/boot.json mdapp_4proc/boot.json.orig
-sed -i 's/erstrace,throttle,lstdout.*\"/erstrace,throttle,lstdout,erskafka(kafka-svc.kafka-kraft:9092)\"/' mdapp_4proc/boot.json
-# How to add USER?
-```
-
-</details>
-
-and tweak the `boot.json` daq_application sections to point the opmon `INFO_SVC` settings to the right place.
-
-```json
-        "daq_application": {
-            "cmd": [
-                "CMD_FAC=rest://localhost:${APP_PORT}",
-                "INFO_SVC=influx://influxdb.monitoring:8086/write?db=influxdb",
-                "cd ${APP_WD}",
-                "daq_application --name ${APP_NAME} -c ${CMD_FAC} -i ${INFO_SVC}"
-            ],
-            ...
-        },
-        "daq_application_ups": {
-            "cmd": [
-                "CMD_FAC=rest://localhost:${APP_PORT}",
-                "INFO_SVC=influx://influxdb.monitoring:8086/write?db=influxdb",
-                "cd ${DBT_AREA_ROOT}",
-                "source dbt-env.sh",
-                "dbt-workarea-env",
-                "cd ${APP_WD}",
-                "daq_application --name ${APP_NAME} -c ${CMD_FAC} -i ${INFO_SVC}"
-            ],
-            ...
-        }
-```
-
-<details><summary>Here is a bash command that will make this edit for you</summary>
-
-```bash
-sed -i 's,influx://127.0.0.1:31002,influx://influxdb.monitoring:8086,' mdapp_4proc/boot.json
-```
-
-</details>
 
 AND download `frames.bin` into `pocket/share`.
 
