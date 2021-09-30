@@ -2,7 +2,7 @@
 
 BEWARE: At least one step of these instructions may require sudo rights, specifically the firewall configuration.
 
-HOWEVER, it is currently recommended to run these instructions on one of several computers in the _np04daq_ cluster (namely one of `np04-srv-001`, `-010`, `-019`, `-021`, `-022`, and `-024`), and on those computers, the `docker` user group is being used to enable the communication with the _docker_ daemon. **Please avoid using readout hosts**: `-26`, `-28`, `-29`, `-30`; Except if you are testing with readout hardware. (Note that `np04-srv-019` is a CentOS Stream 8 node, while others are CentOS 7 nodes). This reduces the need for special privileges, as does the fact that a firewall is not typically run on those four computers. If/when you are ready to try these instructions on one of the special _np04daq_ computers, please get in touch with system administrators to get added to the `docker` group.
+HOWEVER, it is currently recommended to run these instructions on one of several computers in the _np04daq_ cluster (namely one of `np04-srv-001`, `-010`, `-019`, `-021`, `-022`, and `-024`), and on those computers, the `docker` user group is being used to enable the communication with the _docker_ daemon. **Please avoid using readout hosts**: `-26`, `-28`, `-29`, `-30`; Except if you are testing with readout hardware. (Note that `np04-srv-019` is a CentOS Stream 8 node, while others are CentOS 7 nodes). This reduces the need for special privileges, as does the fact that a firewall is not typically run on those computers. If/when you are ready to try these instructions on one of the special _np04daq_ computers, please get in touch with system administrators to get added to the `docker` group.
 
 ## Getting started
 
