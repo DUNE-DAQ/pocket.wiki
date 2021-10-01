@@ -26,7 +26,7 @@ cd dunedaq-k8s
 cd sourcecode
 git clone https://github.com/DUNE-DAQ/restcmd.git -b thea/k8s
 git clone https://github.com/DUNE-DAQ/dfmodules.git -b v2.2.2
-git clone https://github.com/DUNE-DAQ/minidaqpp.git -b thea/k8s
+git clone https://github.com/DUNE-DAQ/minidaqapp.git -b thea/k8s
 cd ..
 dbt-workarea-env
 dbt-build.sh
