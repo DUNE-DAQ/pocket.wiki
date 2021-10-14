@@ -67,10 +67,16 @@ cd $POCKDAQDIR
 git clone https://github.com/DUNE-DAQ/pocket.git -b thea/daq_application
 cd pocket/images/daq_application/cvmfs_import
 
-# Builds a docker image importing the `dunedaq-k8s` dbt work area
+# Builds a docker image importing the `dunedaq-k8s` dbt work area. For TRACE, see note below.
 ./build.sh ../../../../dunedaq-k8s
 
 ```
+<details><summary>Accessing high-speed TRACE memory buffer file</summary>
+On the host, `export TRACE_FILE=$PACKDAQDIR/pocket/share/trace_buffer`.
+This will give you access from the host to the TRACE_FILE and control TRACEing which happens
+in the containers.
+</details>
+
 Now the image `pocket-daq:v0.1.0` image should have been created.
 Time to start the cluster....
 
