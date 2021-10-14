@@ -72,7 +72,8 @@ cd pocket/images/daq_application/cvmfs_import
 
 ```
 <details><summary>Accessing high-speed TRACE memory buffer file</summary>
-On the host, `export TRACE_FILE=$PACKDAQDIR/pocket/share/trace_buffer`.
+Assuming TRACE_FILE=/dunedaq/pocket/trace_buffer in rebuild_work_area.sh before running ./build.sh above - 
+on the host, `export TRACE_FILE=$PACKDAQDIR/pocket/share/trace_buffer`.
 This will give you access from the host to the TRACE_FILE and control TRACEing which happens
 in the containers.
 </details>
