@@ -22,8 +22,8 @@ This version of `restcmd` allows sending the command notification to a different
 source ~np04daq/bin/web_proxy.sh
 cd $POCKDAQDIR
 source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
-setup_dbt dunedaq-v2.10.0
-dbt-create.py dunedaq-v2.10.0 dunedaq-workdir
+setup_dbt dunedaq-v2.10.0-cs8
+dbt-create.py dunedaq-v2.10.0-cs8 dunedaq-workdir
 cd dunedaq-workdir
 cd sourcecode
 git clone https://github.com/DUNE-DAQ/restcmd.git
@@ -41,7 +41,7 @@ cd <MyTopDir>/pocket-daq
 POCKDAQDIR=$PWD
 cd $POCKDAQDIR/dunedaq-workdir
 source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
-setup_dbt dunedaq-v2.10.0
+setup_dbt dunedaq-v2.10.0-cs8
 dbt-workarea-env
 ```
 
