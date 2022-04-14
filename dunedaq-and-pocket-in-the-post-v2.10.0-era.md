@@ -68,7 +68,7 @@ git clone https://github.com/DUNE-DAQ/pocket.git -b plasorak/daq_app
 cd pocket/images/daq_application/cvmfs_import
 
 # Builds a docker image importing the `dunedaq-k8s` dbt work area. For TRACE, see note below.
-./build.sh ../../../../dunedaq-wordir
+./build.sh ../../../../dunedaq-workdir
 
 ```
 <details><summary>Accessing high-speed TRACE memory buffer file</summary>
