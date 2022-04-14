@@ -166,8 +166,10 @@ where `<host>` is something like `np04-srv-024`.
 ## Generate a mdapp configuration
 
 ```sh
-cd $POCKDAQDIR/dunedaq-k8s
-python -m minidaqapp.nanorc.mdapp_multiru_gen --host-df dataflow --host-ru ruemu0 --host-trigger trigger --host-hsi hsi -d /dunedaq/pocket/frames.bin -o /dunedaq/pocket/ -s 10 --opmon-impl pocket-daq  --ers-impl pocket-daq mdapp_4proc
+cd $POCKDAQDIR
+mkdir runarea
+cd runarea
+daqconf_multiru_gen test
 ```
 
 AND download `frames.bin` into `pocket/share`.
@@ -182,7 +184,7 @@ curl -o ${POCKDAQDIR}/pocket/share/frames.bin -O https://cernbox.cern.ch/index.p
 ## FINALLY
 
 ```
-nanorc mdapp_4proc
+nanorc --k8s test
 ```
 
 ```
