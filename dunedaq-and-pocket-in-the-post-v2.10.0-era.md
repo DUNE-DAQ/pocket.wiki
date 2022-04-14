@@ -184,6 +184,7 @@ curl -o ${POCKDAQDIR}/pocket/share/frames.bin -O https://cernbox.cern.ch/index.p
 ## FINALLY
 
 ```
+source ~np04daq/bin/web_proxy.sh -u
 nanorc --k8s test
 ```
 
