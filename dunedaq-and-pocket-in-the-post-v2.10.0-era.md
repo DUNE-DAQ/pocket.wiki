@@ -29,7 +29,7 @@ cd sourcecode
 git clone https://github.com/DUNE-DAQ/restcmd.git
 cd ..
 dbt-workarea-env
-dbt-build.sh
+dbt-build.py
 ```
 
 <details><summary>Steps for re-setting up this `dunedaq-workdir` software area when you come back to it later</summary>
