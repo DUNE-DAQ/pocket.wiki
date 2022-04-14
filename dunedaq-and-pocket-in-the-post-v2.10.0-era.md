@@ -53,6 +53,8 @@ This version of `nanorc` is modified to interface to the `kind` control plane to
 ```sh
 source ~np04daq/bin/web_proxy.sh  # if not already done
 git clone git@github.com:DUNE-DAQ/nanorc.git -b plasorak/k8s
+cd nanorc
+pip install -e .
 ```
 
 
