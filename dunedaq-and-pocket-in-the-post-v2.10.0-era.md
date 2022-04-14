@@ -163,7 +163,8 @@ In the meantime, here is a non-definitive list, for reference:
 
 where `<host>` is something like `np04-srv-024`.
 
-## Generate a mdapp configuration
+## Generate a daqconf configuration
+NOTE: This needs to be modified so that daq_application access the correct path for ERS/Grafana/frames.bin...
 
 ```sh
 cd $POCKDAQDIR
