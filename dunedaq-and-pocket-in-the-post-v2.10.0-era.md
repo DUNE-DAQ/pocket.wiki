@@ -170,7 +170,7 @@ NOTE: This needs to be modified so that daq_application access the correct path 
 cd $POCKDAQDIR
 mkdir runarea
 cd runarea
-daqconf_multiru_gen test
+daqconf_multiru_gen test -d /dunedaq/pocket -o /dunedaq/pocket
 ```
 
 AND download `frames.bin` into `pocket/share`.
