@@ -243,7 +243,7 @@ At that point `init`, `conf`, `start` can be issued.
 We all love application logs, here is how to get them:
 First, open a new terminal window on the same host, then go to the pocket directory and do:
 ```sh
-eval (make env)
+eval $(make env)
 ```
 Now you have k8s in your PATH, so you can do:
 ```sh
