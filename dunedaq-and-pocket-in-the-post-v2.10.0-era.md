@@ -197,8 +197,21 @@ source ~np04daq/bin/web_proxy.sh -u
 nanorc --k8s test
 ```
 
-```
-shonky rc> boot 
+```sh
+user@rc> boot 
+[18:15:35] INFO     test_k8s_2 received command 'boot'
+           INFO     test_k8s_2 propagating to children nodes (['test_k8s_2']) simultaneously
+           INFO     Subsystem test_k8s_2 is booting
+[18:15:35] Creating a namespace 'user-dunedaq' in kubernetes to hold your DAQ applications
+           INFO     Resolving the kind gateway
+           INFO     kind network gateway: 172.18.0.1
+           INFO     Creating user-dunedaq namespace
+           INFO     Creating user-dunedaq:dataflow0 daq application (port: 3333)
+           INFO     Creating user-dunedaq:dfo daq application (port: 3333)
+           INFO     Creating user-dunedaq:hsi daq application (port: 3333
+           INFO     Creating user-dunedaq:ruemu0 daq application (port: 3333)
+           INFO     Creating user-dunedaq:trigger daq application (port: 3333)
+...
 [18:15:39] INFO     Application dataflow0 booted
            INFO     Application dfo booted
            INFO     Application hsi booted
@@ -226,19 +239,19 @@ At that point `init`, `conf`, `start` can be issued.
 *Note*: don't forget to choose the correct partition name in the dunedaq grafana dashboard to be able to see the ers issue flowing in.
 
 ### Logs
-We all should love application logs, here is how to get them:
-First open a new terminal window on the same host, then go to the pocket directory and do:
+We all love application logs, here is how to get them:
+First, open a new terminal window on the same host, then go to the pocket directory and do:
 ```sh
 eval (make env)
 ```
-Now you have all the `kubectl` stuff so you can do:
+Now you have k8s in your PATH, so you can do:
 ```sh
 kubectl get pods -n user-dunedaq
 NAME                         READY   STATUS    RESTARTS   AGE
 dataflow0-84d77d48c9-mcbq9   1/1     Running   0          66s
 ...
 ```
-You can then do
+And you can use the pod name with the `kubectl logs` command:
 ```sh
 kubectl logs dataflow0-84d77d48c9-mcbq9 -n user-dunedaq
 ```
