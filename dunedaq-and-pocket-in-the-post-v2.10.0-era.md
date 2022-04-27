@@ -199,41 +199,27 @@ nanorc --k8s test
 
 ```
 shonky rc> boot 
-[17:03:34] INFO     Resolving the kind gateway
-           INFO     kind network gateway: 172.19.0.1
-           INFO     Creating user-dunedaq namespace
-           INFO     Creating user-dunedaq:dataflow daq application (port: 3333)
-           INFO     Creating user-dunedaq:hsi daq application (port: 3333)
-           INFO     Creating user-dunedaq:ruemu0 daq application (port: 3333)
-           INFO     Creating user-dunedaq:trigger daq application (port: 3333)
-           INFO     Creating nanorc responder service p0:nanorc for 172.19.0.1:56789
-           INFO     Creating nanorc responder endpoint
-                                        Apps
-┏━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━┳━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━━━━━━┓
-┃ name     ┃ host                  ┃ alive ┃ pings ┃ last cmd ┃ last succ. cmd ┃
-┡━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━━━━━━┩
-│ dataflow │ dataflow.user-dunedaq │ True  │ False │ None     │ None           │
-│ hsi      │ hsi.user-dunedaq      │ True  │ False │ None     │ None           │
-│ ruemu0   │ ruemu0.user-dunedaq   │ True  │ False │ None     │ None           │
-│ trigger  │ trigger.user-dunedaq  │ True  │ False │ None     │ None           │
-└──────────┴───────────────────────┴───────┴───────┴──────────┴────────────────┘
+[18:15:39] INFO     Application dataflow0 booted
+           INFO     Application dfo booted
+           INFO     Application hsi booted
+[18:15:40] INFO     Application ruemu0 booted
+           INFO     Application trigger booted
+                                          test_k8s_2 apps
+┏━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━━━━━━┓
+┃ name              ┃ state          ┃ host                   ┃ pings ┃ last cmd ┃ last succ. cmd ┃
+┡━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━━━━━━┩
+│ test_k8s_2        │ booted         │                        │       │          │                │
+│ └── test_k8s_2    │ booted         │                        │       │          │                │
+│     ├── dataflow0 │ booted - alive │ dataflow0.user-dunedaq │ True  │ None     │ None           │
+│     ├── dfo       │ booted - alive │ dfo.user-dunedaq       │ True  │ None     │ None           │
+│     ├── hsi       │ booted - alive │ hsi.user-dunedaq       │ True  │ None     │ None           │
+│     ├── ruemu0    │ booted - alive │ ruemu0.user-dunedaq    │ True  │ None     │ None           │
+│     └── trigger   │ booted - alive │ trigger.user-dunedaq   │ True  │ None     │ None           │
+└───────────────────┴────────────────┴────────────────────────┴───────┴──────────┴────────────────┘
 ```
 
 The pods will take some time to come up. `nanorc` queries the control plane and waits for the application to open the command port (3333).
 The scheduling of the applications can be followed on the pocket dashboard at `http://localhost:31001`.  (On the dashboard, it is helpful to change the namespace selection at the top of the page from "default" to "All namespaces". With this, it is easier to find the pods associated with your partition.)
-
-After a while, status should report...
-```
-                                        Apps
-┏━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━┳━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━━━━━━┓
-┃ name     ┃ host                  ┃ alive ┃ pings ┃ last cmd ┃ last succ. cmd ┃
-┡━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━━━━━━┩
-│ dataflow │ dataflow.user-dunedaq │ True  │ True  │ None     │ None           │
-│ hsi      │ hsi.user-dunedaq      │ True  │ True  │ None     │ None           │
-│ ruemu0   │ ruemu0.user-dunedaq   │ True  │ True  │ None     │ None           │
-│ trigger  │ trigger.user-dunedaq  │ True  │ True  │ None     │ None           │
-└──────────┴───────────────────────┴───────┴───────┴──────────┴────────────────┘
-```
 
 At that point `init`, `conf`, `start` can be issued.
 
