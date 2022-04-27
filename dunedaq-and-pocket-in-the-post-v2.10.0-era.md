@@ -4,7 +4,7 @@ BEWARE:
  1. At least one step of these instructions may require sudo rights, specifically the firewall configuration.
  2. The following instructions rely on `docker` `20` or greater, which is not available on Centos7 natively but as a third-party package set under the name od `docker-ce`. Installation instructions are available [here](https://docs.docker.com/engine/install/centos/).
 
-HOWEVER, it is currently recommended to run these instructions on one of several computers in the _np04daq_ cluster (namely one of `np04-srv-001`, `-010`, `-019`, `-021`, `-022`, and `-024`), and on those computers, the `docker` user group is being used to enable the communication with the _docker_ daemon. **Please avoid using readout hosts**: `-26`, `-28`, `-29`, `-30`; Except if you are testing with readout hardware. (Note that `np04-srv-019` is a CentOS Stream 8 node, while others are CentOS 7 nodes). The use of the `docker` user group reduces the need for special privileges, as does the fact that a firewall is not typically run on these computers. If/when you are ready to try these instructions on one of the special _np04daq_ computers, please get in touch with system administrators to get added to the `docker` group.
+HOWEVER, it is currently recommended to run these instructions on one of several computers in the _np04daq_ cluster (namely one of `np04-srv-001`, `-010`, `-019`, `-021`, `-022`, and `-024`), and on those computers, the `docker` user group is being used to enable the communication with the _docker_ daemon. **Please avoid using readout hosts**: `-26`, `-28`, `-29`, `-30`; Except if you are testing with readout hardware. (Note that almost all the nodes are CentOS Stream 8 nodes). The use of the `docker` user group reduces the need for special privileges, as does the fact that a firewall is not typically run on these computers. If/when you are ready to try these instructions on one of the special _np04daq_ computers, please get in touch with system administrators to get added to the `docker` group.
 
 ## Getting started
 
@@ -64,8 +64,8 @@ source ~np04daq/bin/web_proxy.sh  # if not already done
 
 # Back to `pocket-daq`
 cd $POCKDAQDIR
-git clone https://github.com/DUNE-DAQ/pocket.git -b plasorak/daq_app
-cd pocket/images/daq_application/cvmfs_import
+git clone https://github.com/DUNE-DAQ/pocket.git -b thea/kind-1.20.0
+cd pocket/images/daq_application/daq_area_cvmfs
 
 # Builds a docker image importing the `dunedaq-k8s` dbt work area. For TRACE, see note below.
 ./build.sh ../../../../dunedaq-workdir
@@ -78,8 +78,16 @@ This will give you access from the host to the TRACE_FILE and control TRACEing w
 in the containers.
 </details>
 
-Now the image `pocket-daq:v0.1.0` image should have been created.
-Time to start the cluster....
+Now the image `pocket-daq:v0.1.0` image should have been created; you can check that by doing:
+```sh
+docker images
+REPOSITORY            TAG
+...
+pocket-daq-area-cvmfs v2.10.0
+...
+```
+
+Time to start the cluster...
 
 ```sh
 source ~np04daq/bin/web_proxy.sh  # if not already done
@@ -92,7 +100,7 @@ SERVICES=cvmfs,opmon,ers make setup.local
 eval $(make env)
 
 # Load the new docker image into the cluster registry
-kind load docker-image pocket-daq-cvmfs:v0.1.0 --name pocketdune
+kind load docker-image pocket-daq-area-cvmfs:v2.10.0 --name pocketdune
 ```
 
 *NOTE 1*: The `pocket-daq` image needs to be reloaded every time the cluster is restarted.  
@@ -100,7 +108,7 @@ kind load docker-image pocket-daq-cvmfs:v0.1.0 --name pocketdune
 
 <details><summary>Steps to re-start the cluster when you come back to this 'pocket' software area later</summary>
 
-...for example, after you have shut down the cluster, logged out, and logged back in...
+... for example, after you have shut down the cluster, logged out, and logged back in...
 
 ```sh
 cd <MyTopDir>/pocket-daq
@@ -170,7 +178,7 @@ NOTE: This needs to be modified so that daq_application access the correct path 
 cd $POCKDAQDIR
 mkdir runarea
 cd runarea
-daqconf_multiru_gen test -d /dunedaq/pocket -o /dunedaq/pocket
+daqconf_multiru_gen test -d /dunedaq/pocket/frames.bin -o /dunedaq/pocket
 ```
 
 AND download `frames.bin` into `pocket/share`.
@@ -190,25 +198,25 @@ nanorc --k8s test
 ```
 
 ```
-shonky rc> boot -p my-partition
+shonky rc> boot 
 [17:03:34] INFO     Resolving the kind gateway
            INFO     kind network gateway: 172.19.0.1
-           INFO     Creating p0 namespace
-           INFO     Creating p0:dataflow daq application (port: 3333)
-           INFO     Creating p0:hsi daq application (port: 3333)
-           INFO     Creating p0:ruemu0 daq application (port: 3333)
-           INFO     Creating p0:trigger daq application (port: 3333)
+           INFO     Creating user-dunedaq namespace
+           INFO     Creating user-dunedaq:dataflow daq application (port: 3333)
+           INFO     Creating user-dunedaq:hsi daq application (port: 3333)
+           INFO     Creating user-dunedaq:ruemu0 daq application (port: 3333)
+           INFO     Creating user-dunedaq:trigger daq application (port: 3333)
            INFO     Creating nanorc responder service p0:nanorc for 172.19.0.1:56789
            INFO     Creating nanorc responder endpoint
-                                 Apps
-┏━━━━━━━━━━┳━━━━━━━━━━━━━┳━━━━━━━┳━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━━━━━━┓
-┃ name     ┃ host        ┃ alive ┃ pings ┃ last cmd ┃ last succ. cmd ┃
-┡━━━━━━━━━━╇━━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━━━━━━┩
-│ dataflow │ dataflow.p0 │ True  │ False │ None     │ None           │
-│ hsi      │ hsi.p0      │ True  │ False │ None     │ None           │
-│ ruemu0   │ ruemu0.p0   │ True  │ False │ None     │ None           │
-│ trigger  │ trigger.p0  │ True  │ False │ None     │ None           │
-└──────────┴─────────────┴───────┴───────┴──────────┴────────────────┘
+                                        Apps
+┏━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━┳━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━━━━━━┓
+┃ name     ┃ host                  ┃ alive ┃ pings ┃ last cmd ┃ last succ. cmd ┃
+┡━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━━━━━━┩
+│ dataflow │ dataflow.user-dunedaq │ True  │ False │ None     │ None           │
+│ hsi      │ hsi.user-dunedaq      │ True  │ False │ None     │ None           │
+│ ruemu0   │ ruemu0.user-dunedaq   │ True  │ False │ None     │ None           │
+│ trigger  │ trigger.user-dunedaq  │ True  │ False │ None     │ None           │
+└──────────┴───────────────────────┴───────┴───────┴──────────┴────────────────┘
 ```
 
 The pods will take some time to come up. `nanorc` queries the control plane and waits for the application to open the command port (3333).
@@ -216,20 +224,39 @@ The scheduling of the applications can be followed on the pocket dashboard at `h
 
 After a while, status should report...
 ```
-                                 Apps
-┏━━━━━━━━━━┳━━━━━━━━━━━━━┳━━━━━━━┳━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━━━━━━┓
-┃ name     ┃ host        ┃ alive ┃ pings ┃ last cmd ┃ last succ. cmd ┃
-┡━━━━━━━━━━╇━━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━━━━━━┩
-│ dataflow │ dataflow.p0 │ True  │ True  │ None     │ None           │
-│ hsi      │ hsi.p0      │ True  │ True  │ None     │ None           │
-│ ruemu0   │ ruemu0.p0   │ True  │ True  │ None     │ None           │
-│ trigger  │ trigger.p0  │ True  │ True  │ None     │ None           │
-└──────────┴─────────────┴───────┴───────┴──────────┴────────────────┘
+                                        Apps
+┏━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━┳━━━━━━━┳━━━━━━━━━━┳━━━━━━━━━━━━━━━━┓
+┃ name     ┃ host                  ┃ alive ┃ pings ┃ last cmd ┃ last succ. cmd ┃
+┡━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━╇━━━━━━━╇━━━━━━━━━━╇━━━━━━━━━━━━━━━━┩
+│ dataflow │ dataflow.user-dunedaq │ True  │ True  │ None     │ None           │
+│ hsi      │ hsi.user-dunedaq      │ True  │ True  │ None     │ None           │
+│ ruemu0   │ ruemu0.user-dunedaq   │ True  │ True  │ None     │ None           │
+│ trigger  │ trigger.user-dunedaq  │ True  │ True  │ None     │ None           │
+└──────────┴───────────────────────┴───────┴───────┴──────────┴────────────────┘
 ```
 
 At that point `init`, `conf`, `start` can be issued.
 
 *Note*: don't forget to choose the correct partition name in the dunedaq grafana dashboard to be able to see the ers issue flowing in.
+
+### Logs
+We all should love application logs, here is how to get them:
+First open a new terminal window on the same host, then go to the pocket directory and do:
+```sh
+eval (make env)
+```
+Now you have all the `kubectl` stuff so you can do:
+```sh
+kubectl get pods -n user-dunedaq
+NAME                         READY   STATUS    RESTARTS   AGE
+dataflow0-84d77d48c9-mcbq9   1/1     Running   0          66s
+...
+```
+You can then do
+```sh
+kubectl logs dataflow0-84d77d48c9-mcbq9 -n user-dunedaq
+```
+
 
 ## Destroying the cluster
 
