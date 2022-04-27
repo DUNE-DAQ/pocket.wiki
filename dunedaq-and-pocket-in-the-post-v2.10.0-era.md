@@ -78,7 +78,7 @@ This will give you access from the host to the TRACE_FILE and control TRACEing w
 in the containers.
 </details>
 
-Now the image `pocket-daq:v0.1.0` image should have been created; you can check that by doing:
+Now the image `pocket-daq-area-cvmfs:v2.10.0` image should have been created; you can check that by doing:
 ```sh
 docker images
 REPOSITORY            TAG
@@ -86,6 +86,7 @@ REPOSITORY            TAG
 pocket-daq-area-cvmfs v2.10.0
 ...
 ```
+*Note:* If you use a different release, the v2.10.0 tag will be different, and you will need to change nanorc! Check `src/nanorc/k8spm.py` around line 141, `daq_app_image`.
 
 Time to start the cluster...
 
