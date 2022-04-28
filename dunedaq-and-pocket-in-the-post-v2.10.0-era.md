@@ -246,6 +246,11 @@ First, open a new terminal window on the same host, then go to the pocket direct
 eval $(make env)
 ```
 Now you have k8s in your PATH, so you can do:
+`kubectl get pods -n <partition_name>`
+
+Note: partition_name can be given as a parameter to the nanorc boot command: `boot --partition <partition_name>` and the default partition name seems to currently be "user-dunedaq"  The partition_name is used to create a namespace during the boot process.
+
+For example, when partition_name is "user-dunedaq":
 ```sh
 kubectl get pods -n user-dunedaq
 NAME                         READY   STATUS    RESTARTS   AGE
