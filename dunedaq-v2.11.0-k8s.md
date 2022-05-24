@@ -7,13 +7,13 @@ Log on `np04-srv-015` and follow https://twiki.cern.ch/twiki/bin/view/CENF/NP04k
 mkdir dunedaq-k8s
 source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
 setup_dbt dunedaq-v2.11.0-cs8
-dbt-create.py dunedaq-v2.10.0-cs8 swdir
+dbt-create.py dunedaq-v2.11.0-cs8 swdir
 cd swdir/sourcecode
 git clone https://github.com/DUNE-DAQ/restcmd.git
 dbt-workarea-env
 dbt-build.py
 cd ../
-git clone git@github.com:DUNE-DAQ/nanorc.git -b plasorak/k8s-dunedaq-v2.11.0
+git clone https://github.com/DUNE-DAQ/nanorc.git -b plasorak/k8s-dunedaq-v2.11.0
 cd nanorc
 pip install .
 cd ../
