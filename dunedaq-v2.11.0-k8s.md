@@ -25,11 +25,13 @@ init
 [...]
 ```
 
-Potentially needed if software needs to be changed:
+Potentially needed if software needs to be changed, or if applications are not answering (this means the images isn't correct, and):
 ```
 git clone git@github.com:DUNE-DAQ/pocket.git
 cd pocket/images/daq_application/daq_area_cvmfs
+./build.sh where/swdir/is
 ```
+Then export the image with `docker export...` log on to the node of the cluster on which the image needs to be updated, and run `docker import ...`
 
 
 ### Logs
