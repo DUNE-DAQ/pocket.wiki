@@ -1,8 +1,13 @@
 *A prototype of dunedaq running in a kubernetes cluster*
 
 ## Getting started
-Log on `np04-srv-015` and follow https://twiki.cern.ch/twiki/bin/view/CENF/NP04k8s then:
+Log on `np04-srv-015` and run:
+```
+mkdir -p $HOME/.kube
+cp -i /nfs/home/np04daq/np04-kubernetes/config $HOME/.kube/config
+```
 
+Then:
 ```sh
 mkdir dunedaq-k8s
 source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
@@ -19,6 +24,26 @@ pip install .
 cd ../
 mkdir runarea
 daqconf_multiru_gen daq
+```
+Next, you need to add the image in the configuration, for that, add the line
+```
+"image": "pocket-daq-area-cvmfs:v2.11.0"
+```
+After the line:
+```
+    "exec": {
+        "daq_application": {
+            "cmd": [
+                "CMD_FAC=rest://localhost:${APP_PORT}",
+                "INFO_SVC=file://info_${APP_NAME}_${APP_PORT}.json",
+                "cd ${APP_WD}",
+                "daq_application --name ${APP_NAME} -c ${CMD_FAC} -i ${INFO_SVC}"
+            ],
+            "comment": "Application profile using  PATH variables (lower start time)",
+```
+in `daq/boot.json`.
+
+```
 curl -o frames.bin -O https://cernbox.cern.ch/index.php/s/7qNnuxD8igDOVJT/download
 nanorc --pm k8s://np04-srv-015:31000 daq
 [...]
