@@ -44,6 +44,8 @@ Next, you need to add the image in the configuration, for that, add the line
 ```
 in `daq/boot.json`.
 
+
+Then:
 ```
 curl -o frames.bin -O https://cernbox.cern.ch/index.php/s/7qNnuxD8igDOVJT/download
 nanorc --pm k8s://np04-srv-015:31000 daq
