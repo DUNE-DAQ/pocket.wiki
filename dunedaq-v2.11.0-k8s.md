@@ -1,7 +1,7 @@
 *A prototype of dunedaq running in a kubernetes cluster*
 
 ## Getting started
-Log on `np04-srv-015:`
+Log on `np04-srv-015` and follow https://twiki.cern.ch/twiki/bin/view/CENF/NP04k8s then:
 
 ```sh
 mkdir dunedaq-k8s
@@ -33,24 +33,20 @@ cd pocket/images/daq_application/daq_area_cvmfs
 
 
 ### Logs
-We all love application logs, here is how to get them:
-First, open a new terminal window on the same host, then go to the pocket directory and do:
-```sh
-eval $(make env)
-```
-Now you have k8s in your PATH, so you can do:
+How to get logs:
+First, open a new terminal window on np04-srv-015, on which k8s is installed so one can do:
+
 `kubectl get pods -n <partition_name>`
 
-Note: partition_name can be given as a parameter to the nanorc boot command: `boot --partition <partition_name>` and the default partition name seems to currently be "user-dunedaq"  The partition_name is used to create a namespace during the boot process.
-
-For example, when partition_name is "user-dunedaq":
+Note: partition_name can be given as a parameter to the nanorc boot command: `boot <partition_name>`.
+For example, when partition_name is "plasorak":
 ```sh
-kubectl get pods -n user-dunedaq
+kubectl get pods -n plasorak
 NAME                         READY   STATUS    RESTARTS   AGE
 dataflow0-84d77d48c9-mcbq9   1/1     Running   0          66s
 ...
 ```
 And you can use the pod name with the `kubectl logs` command:
 ```sh
-kubectl logs dataflow0-84d77d48c9-mcbq9 -n user-dunedaq
+kubectl logs dataflow0-84d77d48c9-mcbq9 -n plasorak
 ```
