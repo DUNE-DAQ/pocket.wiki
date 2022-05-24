@@ -27,9 +27,9 @@ daqconf_multiru_gen daq
 ```
 Next, you need to add the image in the configuration, for that, add the line
 ```
-"image": "pocket-daq-area-cvmfs:v2.11.0"
+"image": "pocket-daq-area-cvmfs:v2.11.0",
 ```
-After the line:
+(don't forget the comma!) after the line:
 ```
     "exec": {
         "daq_application": {
@@ -40,6 +40,7 @@ After the line:
                 "daq_application --name ${APP_NAME} -c ${CMD_FAC} -i ${INFO_SVC}"
             ],
             "comment": "Application profile using  PATH variables (lower start time)",
+            "image": "pocket-daq-area-cvmfs:v2.11.0",
 ```
 in `daq/boot.json`.
 
