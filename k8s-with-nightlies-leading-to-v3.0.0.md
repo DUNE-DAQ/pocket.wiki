@@ -25,7 +25,7 @@ cd swdir/sourcecode
 git clone https://github.com/DUNE-DAQ/daqconf.git -b plasorak/k8s
 cd ../
 dbt-workarea-env
-dbt-build.py
+dbt-build
 git clone https://github.com/DUNE-DAQ/nanorc.git -b plasorak/k8s-np04-cluster
 cd nanorc
 pip install .
