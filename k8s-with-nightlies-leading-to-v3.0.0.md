@@ -14,7 +14,7 @@ mkdir dunedaq-k8s
 cd dunedaq-k8s
 source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
 setup_dbt latest
-dbt-create.py -c -n N22-05-25-cs8 swdir
+dbt-create -c -n N22-05-25-cs8 swdir
 ```
 ### Clone pocket, daqconf and nanorc's k8s
 Note that `pocket` and `nanorc` need no be in sourcecode!
