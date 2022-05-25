@@ -77,7 +77,9 @@ $ curl -o frames.bin -O https://cernbox.cern.ch/index.php/s/7qNnuxD8igDOVJT/down
 ```
 
 ### Run nanorc
+... after unsetting the proxy.
 ```sh
+$ source ~np04daq/bin/web_proxy.sh -u
 $ nanorc --pm k8s://np04-srv-015:31000 daq
 nanorc> [...]
 nanorc> boot partition-name
