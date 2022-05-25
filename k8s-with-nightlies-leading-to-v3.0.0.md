@@ -128,7 +128,8 @@ Go to http://np04-srv-009:3000/ and select your partition on the left.
 
 ## "Feature" list:
  - `daq_apps` live in pod (not deployment), but I think k8s still restarts them (there is probably a way for k8s to enforce it doesn't retry).
- - mounts `cvmfs` in the pod (dunedaq and dunedaq-development if the image has a version that resembles nightly, i.e. starts with N).
- - iomanager connections configuration is more complicated than anticipated (incoming connection are not `0.0.0.0`, and unfortunately, this looks more complicated to implement than what I'd want).
- - `boot.json` was changed, because k8s won't allow variable expension with curly brackets, it only work with parenthesis, which of course doesn't work with sshpm... So now, nanorc is in charge of *all* variable expension.
+ - mounts `cvmfs` in the pod (`dunedaq` and `dunedaq-development` if the image has a version that resembles nightly, i.e. starts with N).
+ - `daqconf` now transforms `--data-file` and `--output` to **absolute** path, and provides a list of `mount_dirs` into `boot.json`
+ - iomanager connections configuration is more complicated than anticipated (incoming connections are not `0.0.0.0`, and unfortunately, this looks more complicated to implement than what I'd want).
+ - `boot.json` was changed, because `k8s` won't allow variable expension with curly brackets, it only work with parenthesis, which of course doesn't work with `sshpm`... So now, nanorc is in charge of *all* variable expension.
  - ... Many more to discover...
