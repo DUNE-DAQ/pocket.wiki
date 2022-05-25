@@ -48,7 +48,7 @@ pocket-daq-area-cvmfs                                   N22-05-25-cs8   3e536884
 ```
 Note the instructions here are *temporary* before I understand how to use the registry:
 ```sh
-docker save --output pocket-daq-area-cvmfs_N22-05-25-cs8.tar pocket-daq-area-cvmfs:N22-05-24-cs8
+docker save --output pocket-daq-area-cvmfs_N22-05-25-cs8.tar pocket-daq-area-cvmfs:N22-05-25-cs8
 ```
 That command will create a tar file with the image. Next, you need to `ssh` on `np04-srv-016` and `np04-srv-026`  (and `np04-srv-015` if you are not already on it) and `cd` where the tar file is and do:
 ```sh
