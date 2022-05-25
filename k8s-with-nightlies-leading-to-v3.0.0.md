@@ -64,7 +64,7 @@ pocket-daq-area-cvmfs                                   N22-05-24-cs8   3e536884
 
 ### Generate a configuration
 ```sh
-# cd dunedaq-k8s
+cd ../../../../ # go back to swdir
 mkdir runarea
 cd runarea
 daqconf_multiru_gen --image  pocket-daq-area-cvmfs:N22-05-24-cs8 --ers-impl cern --opmon-impl cern daq
