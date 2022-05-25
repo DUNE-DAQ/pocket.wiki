@@ -20,6 +20,7 @@ $ dbt-create.py -c -n N22-05-25-cs8 swdir
 Note that `pocket` and `nanorc` need no be in sourcecode!
 ```sh
 # cd dunedaq-k8s
+$ source ~np04daq/bin/web_proxy.sh
 $ cd swdir/sourcecode
 $ git clone https://github.com/DUNE-DAQ/daqconf.git -b plasorak/k8s
 $ cd ../
@@ -35,7 +36,6 @@ $ git clone https://github.com/DUNE-DAQ/pocket.git # we just want develop
 ### Build a `daq_app` image and "distribute" it
 ```sh
 # cd dunedaq-k8s
-$ source ~np04daq/bin/web_proxy.sh
 $ cd pocket/images/daq_application/daq_area_cvmfs/
 $ ./build.sh ../../../../ # this path is the location of dunedaq-k8s/swdir
 ```
