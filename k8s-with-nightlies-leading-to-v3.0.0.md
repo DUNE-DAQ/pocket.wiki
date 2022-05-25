@@ -43,22 +43,22 @@ After that, you should be able to see your image:
 ```sh
 docker images
 REPOSITORY                                              TAG             IMAGE ID       CREATED        SIZE
-pocket-daq-area-cvmfs                                   N22-05-24-cs8   3e53688480dc   9 hours ago    1.79GB
+pocket-daq-area-cvmfs                                   N22-05-25-cs8   3e53688480dc   9 hours ago    1.79GB
 ...
 ```
 Note the instructions here are *temporary* before I understand how to use the registry:
 ```sh
-docker save --output pocket-daq-area-cvmfs_N22-05-24-cs8.tar pocket-daq-area-cvmfs:N22-05-24-cs8
+docker save --output pocket-daq-area-cvmfs_N22-05-25-cs8.tar pocket-daq-area-cvmfs:N22-05-24-cs8
 ```
 That command will create a tar file with the image. Next, you need to `ssh` on `np04-srv-016` and `np04-srv-026`  (and `np04-srv-015` if you are not already on it) and `cd` where the tar file is and do:
 ```sh
-docker load --input pocket-daq-area-cvmfs_N22-05-24-cs8.tar
+docker load --input pocket-daq-area-cvmfs_N22-05-25-cs8.tar
 ```
 and check that docker images is correct (you can check size, and, I've just realised, the `IMAGE ID`):
 ```sh
 docker images
 REPOSITORY                                              TAG             IMAGE ID       CREATED        SIZE
-pocket-daq-area-cvmfs                                   N22-05-24-cs8   3e53688480dc   9 hours ago    1.79GB
+pocket-daq-area-cvmfs                                   N22-05-25-cs8   3e53688480dc   9 hours ago    1.79GB
 ...
 ```
 
@@ -67,9 +67,9 @@ pocket-daq-area-cvmfs                                   N22-05-24-cs8   3e536884
 cd ../../../../ # go back to swdir
 mkdir runarea
 cd runarea
-daqconf_multiru_gen --image  pocket-daq-area-cvmfs:N22-05-24-cs8 --ers-impl cern --opmon-impl cern daq
+daqconf_multiru_gen --image  pocket-daq-area-cvmfs:N22-05-25-cs8 --ers-impl cern --opmon-impl cern daq
 ```
-Where you should rename `pocket-daq-area-cvmfs:N22-05-24-cs8` to whichever image name you have generated.
+Where you should rename `pocket-daq-area-cvmfs:N22-05-25-cs8` to whichever image name you have generated.
 
 Then, add some novel data to run on:
 ```sh
