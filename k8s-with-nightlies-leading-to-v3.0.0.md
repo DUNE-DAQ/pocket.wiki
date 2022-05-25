@@ -91,8 +91,7 @@ nanorc> [...]
 Hop on http://np04-srv-015:31001/ (after setting up web SOCKS proxy to `lxplus` if you are not physically at CERN) to check the status of the cluster. Note you will need to select the partition you fed at `boot`. You'll be able to see if the pods are running or not, and where.
 
 ### Logs
-How to get logs:
-First, open a new terminal window on `np04-srv-015`, on which k8s is already installed, and do:
+To get the log, open a new terminal window on `np04-srv-015`, on which k8s is already installed, and do:
 
 ```sh
 $ kubectl get pods -n partition-name
@@ -130,6 +129,6 @@ Go to http://np04-srv-009:3000/ and select your partition on the left.
 ## "Feature" list:
  - `daq_apps` live in pod (not deployment), but I think k8s still restarts them (there is probably a way for k8s to enforce it doesn't retry).
  - mounts `cvmfs` in the pod (dunedaq and dunedaq-development if the image has a version that resembles nightly, i.e. starts with N).
- - iomanager connections are a mess (incoming connection are not `0.0.0.0`, and unfortunately, this looks more complicated to implement than what I'd want).
+ - iomanager connections configuration is more complicated than anticipated (incoming connection are not `0.0.0.0`, and unfortunately, this looks more complicated to implement than what I'd want).
  - `boot.json` was changed, because k8s won't allow variable expension with curly brackets, it only work with parenthesis, which of course doesn't work with sshpm... So now, nanorc is in charge of *all* variable expension.
  - ... Many more to discover...
