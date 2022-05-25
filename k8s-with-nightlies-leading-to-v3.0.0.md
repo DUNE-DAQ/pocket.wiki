@@ -3,60 +3,60 @@
 ## Getting started
 Log on `np04-srv-015` and run:
 ```
-$ mkdir -p $HOME/.kube
-$ cp -i /nfs/home/np04daq/np04-kubernetes/config $HOME/.kube/config
+mkdir -p $HOME/.kube
+cp -i /nfs/home/np04daq/np04-kubernetes/config $HOME/.kube/config
 ```
 
 ### Setup the nightly
 You should use dbt:
 ```sh
-$ mkdir dunedaq-k8s
-$ cd dunedaq-k8s
-$ source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
-$ setup_dbt dunedaq-v2.11.0-cs8 # or whatever latest is
-$ dbt-create.py -c -n N22-05-25-cs8 swdir
+mkdir dunedaq-k8s
+cd dunedaq-k8s
+source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
+setup_dbt latest
+dbt-create.py -c -n N22-05-25-cs8 swdir
 ```
 ### Clone pocket, daqconf and nanorc's k8s
 Note that `pocket` and `nanorc` need no be in sourcecode!
 ```sh
 # cd dunedaq-k8s
-$ source ~np04daq/bin/web_proxy.sh
-$ cd swdir/sourcecode
-$ git clone https://github.com/DUNE-DAQ/daqconf.git -b plasorak/k8s
-$ cd ../
-$ dbt-workarea-env
-$ dbt-build.py
-$ git clone https://github.com/DUNE-DAQ/nanorc.git -b plasorak/k8s-np04-cluster
-$ cd nanorc
-$ pip install .
-$ cd ../
-$ git clone https://github.com/DUNE-DAQ/pocket.git # we just want develop
+source ~np04daq/bin/web_proxy.sh -p
+cd swdir/sourcecode
+git clone https://github.com/DUNE-DAQ/daqconf.git -b plasorak/k8s
+cd ../
+dbt-workarea-env
+dbt-build.py
+git clone https://github.com/DUNE-DAQ/nanorc.git -b plasorak/k8s-np04-cluster
+cd nanorc
+pip install .
+cd ../
+git clone https://github.com/DUNE-DAQ/pocket.git # we just want develop
 ```
 
 ### Build a `daq_app` image and "distribute" it
 ```sh
 # cd dunedaq-k8s
-$ cd pocket/images/daq_application/daq_area_cvmfs/
-$ ./build.sh ../../../../ # this path is the location of dunedaq-k8s/swdir
+cd pocket/images/daq_application/daq_area_cvmfs/
+./build.sh ../../../../ # this path is the location of dunedaq-k8s/swdir
 ```
 After that, you should be able to see your image:
 ```sh
-$ docker images
+docker images
 REPOSITORY                                              TAG             IMAGE ID       CREATED        SIZE
 pocket-daq-area-cvmfs                                   N22-05-24-cs8   3e53688480dc   9 hours ago    1.79GB
 ...
 ```
 Note the instructions here are *temporary* before I understand how to use the registry:
 ```sh
-$ docker save --output pocket-daq-area-cvmfs_N22-05-24-cs8.tar pocket-daq-area-cvmfs:N22-05-24-cs8
+docker save --output pocket-daq-area-cvmfs_N22-05-24-cs8.tar pocket-daq-area-cvmfs:N22-05-24-cs8
 ```
 That command will create a tar file with the image. Next, you need to `ssh` on `np04-srv-016` and `np04-srv-026`  (and `np04-srv-015` if you are not already on it) and `cd` where the tar file is and do:
 ```sh
-$ docker load --input pocket-daq-area-cvmfs_N22-05-24-cs8.tar
+docker load --input pocket-daq-area-cvmfs_N22-05-24-cs8.tar
 ```
 and check that docker images is correct (you can check size, and, I've just realised, the `IMAGE ID`):
 ```sh
-$ docker images
+docker images
 REPOSITORY                                              TAG             IMAGE ID       CREATED        SIZE
 pocket-daq-area-cvmfs                                   N22-05-24-cs8   3e53688480dc   9 hours ago    1.79GB
 ...
@@ -65,22 +65,22 @@ pocket-daq-area-cvmfs                                   N22-05-24-cs8   3e536884
 ### Generate a configuration
 ```sh
 # cd dunedaq-k8s
-$ mkdir runarea
-$ cd runarea
-$ daqconf_multiru_gen --image  pocket-daq-area-cvmfs:N22-05-24-cs8 --ers-impl cern --opmon-impl cern daq
+mkdir runarea
+cd runarea
+daqconf_multiru_gen --image  pocket-daq-area-cvmfs:N22-05-24-cs8 --ers-impl cern --opmon-impl cern daq
 ```
 Where you should rename `pocket-daq-area-cvmfs:N22-05-24-cs8` to whichever image name you have generated.
 
 Then, add some novel data to run on:
 ```sh
-$ curl -o frames.bin -O https://cernbox.cern.ch/index.php/s/7qNnuxD8igDOVJT/download
+curl -o frames.bin -O https://cernbox.cern.ch/index.php/s/7qNnuxD8igDOVJT/download
 ```
 
 ### Run nanorc
 ... after unsetting the proxy.
 ```sh
-$ source ~np04daq/bin/web_proxy.sh -u
-$ nanorc --pm k8s://np04-srv-015:31000 daq
+source ~np04daq/bin/web_proxy.sh -u
+nanorc --pm k8s://np04-srv-015:31000 daq
 nanorc> [...]
 nanorc> boot partition-name
 nanorc> init
