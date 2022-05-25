@@ -16,15 +16,15 @@ $ source /cvmfs/dunedaq.opensciencegrid.org/setup_dunedaq.sh
 $ setup_dbt dunedaq-v2.11.0-cs8 # or whatever latest is
 $ dbt-create.py -c -n N22-05-25-cs8 swdir
 ```
-### Clone pocket daqconf and nanorc's k8s
+### Clone pocket, daqconf and nanorc's k8s
 Note that `pocket` and `nanorc` need no be in sourcecode!
 ```sh
 # cd dunedaq-k8s
 $ cd swdir/sourcecode
 $ git clone https://github.com/DUNE-DAQ/daqconf.git -b plasorak/k8s
+$ cd ../
 $ dbt-workarea-env
 $ dbt-build.py
-$ cd ../
 $ git clone https://github.com/DUNE-DAQ/nanorc.git -b plasorak/k8s-np04-cluster
 $ cd nanorc
 $ pip install .
@@ -32,7 +32,7 @@ $ cd ../
 $ git clone https://github.com/DUNE-DAQ/pocket.git # we just want develop
 ```
 
-### Build an daq_app image and "distribute" it
+### Build a `daq_app` image and "distribute" it
 ```sh
 # cd dunedaq-k8s
 $ source ~np04daq/bin/web_proxy.sh
@@ -73,12 +73,16 @@ Where you should rename `pocket-daq-area-cvmfs:N22-05-24-cs8` to whichever image
 
 Then, add some novel data to run on:
 ```sh
-curl -o frames.bin -O https://cernbox.cern.ch/index.php/s/7qNnuxD8igDOVJT/download
-nanorc --pm k8s://np04-srv-015:31000 daq
-[...]
-boot partition-name
-init
-[...]
+$ curl -o frames.bin -O https://cernbox.cern.ch/index.php/s/7qNnuxD8igDOVJT/download
+```
+
+### Run nanorc
+```sh
+$ nanorc --pm k8s://np04-srv-015:31000 daq
+nanorc> [...]
+nanorc> boot partition-name
+nanorc> init
+nanorc> [...]
 ```
 ## K8s dashboard, logs and monitoring
 ### K8s dashboard
@@ -89,26 +93,26 @@ How to get logs:
 First, open a new terminal window on `np04-srv-015`, on which k8s is already installed, and do:
 
 ```sh
-kubectl get pods -n partition-name
+$ kubectl get pods -n partition-name
 ```
 
 Note: `partition-name` is given as a parameter to the nanorc boot command: `boot partition-name`.
 For example, when `partition-name` is "plasorak":
 ```sh
-kubectl get pods -n plasorak
+$ kubectl get pods -n plasorak
 NAME        READY   STATUS    RESTARTS   AGE
 dataflow0   1/1     Running   0          66s
 ...
 ```
 And you can use the pod name with the `kubectl logs` command:
 ```sh
-kubectl logs dataflow0 -n plasorak
+$ kubectl logs dataflow0 -n plasorak
 ```
 
 If by any "chance" something terrible happened with your pod and it core dumped for example, the k8s may either try to restart it, or give up. You can still view the log by doing:
 
 ```sh
-kubectl logs dataflow0 -n plasorak --previous
+$ kubectl logs dataflow0 -n plasorak --previous
 ```
 
 ### Monitoring and Grafana
@@ -117,12 +121,13 @@ Go to http://np04-srv-009:3000/ and select your partition on the left.
 ## Caveat list by decreasing order of importance:
  - labelling/afinity to assign pod to node needs to be decided.
  - should use the image registry from Bonnie.
- - doesn't work with `spack` build.
+ - seems to only work if nanorc runs on `np04-srv-015` (sigh, I've fixed this so many times).
+ - image generation doesn't work with `spack` builds.
 
 
 ## "Feature" list:
- - daq_apps live in pod (not deployment), but I think k8s still restarts them (there is probably a way for k8s to enforce it doesn't retry).
- - mounts cvmfs in the pod (dunedaq and dunedaq-development if the image has a version that resembles nightly, i.e. starts with N).
- - iomanager connections are a mess (incoming connection are not 0.0.0.0, and unfortunately this looks more complicated to implement than what I'd want).
- - boot.json's env was changed, because k8s won't allow variable to resolve environment variable with curly brackets, it only work with parenthesis, which of course doesn't work with sshpm... So now, nanorc is in charge of variable expension.
+ - `daq_apps` live in pod (not deployment), but I think k8s still restarts them (there is probably a way for k8s to enforce it doesn't retry).
+ - mounts `cvmfs` in the pod (dunedaq and dunedaq-development if the image has a version that resembles nightly, i.e. starts with N).
+ - iomanager connections are a mess (incoming connection are not `0.0.0.0`, and unfortunately, this looks more complicated to implement than what I'd want).
+ - `boot.json` was changed, because k8s won't allow variable expension with curly brackets, it only work with parenthesis, which of course doesn't work with sshpm... So now, nanorc is in charge of *all* variable expension.
  - ... Many more to discover...
