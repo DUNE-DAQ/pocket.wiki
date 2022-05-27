@@ -8,7 +8,7 @@ cp -i /nfs/home/np04daq/np04-kubernetes/config $HOME/.kube/config
 ```
 
 ### Setup the nightly
-You should use dbt:
+You should use UPS build:
 ```sh
 mkdir dunedaq-k8s
 cd dunedaq-k8s
