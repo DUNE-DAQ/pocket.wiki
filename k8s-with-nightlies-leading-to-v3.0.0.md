@@ -30,10 +30,10 @@ git clone https://github.com/DUNE-DAQ/nanorc.git -b plasorak/k8s-np04-cluster
 cd nanorc
 pip install .
 cd ../
-git clone https://github.com/DUNE-DAQ/pocket.git # we just want develop
+git clone https://github.com/DUNE-DAQ/pocket.git -b plasorak/frames.bin-in-container
 ```
 
-### Build a `daq_app` image and "distribute" it
+### Build a `daq_app` image and distribute it
 ```sh
 # cd dunedaq-k8s
 cd pocket/images/daq_application/daq_area_cvmfs/
@@ -42,11 +42,26 @@ cd pocket/images/daq_application/daq_area_cvmfs/
 After that, you should be able to see your image:
 ```sh
 docker images
-REPOSITORY                                              TAG             IMAGE ID       CREATED        SIZE
-pocket-daq-area-cvmfs                                   N22-05-25-cs8   3e53688480dc   9 hours ago    1.79GB
+REPOSITORY                   TAG             IMAGE ID       CREATED        SIZE
+pocket-daq-area-cvmfs        N22-05-25-cs8   3e53688480dc   9 hours ago    1.79GB
 ...
 ```
-Note the instructions here are *temporary* before I understand how to use the registry:
+
+Next, login to the local docker image repository:
+```sh
+docker login np04docker.cern.ch
+```
+Username is `np04daq` and password is available upon request to Pierre Lasorak.
+
+You need to then tag the image so that it will use the local image repo:
+```sh
+docker tag pocket-daq-area-cvmfs:N22-05-25-cs8 np04docker.cern.ch/dunedaq-local/pocket-daq-area-cvmfs:N22-05-27-cs8
+docker push np04docker.cern.ch/dunedaq-local/pocket-daq-area-cvmfs:N22-05-27-cs8
+```
+
+And that's it!
+
+Note: if the instructions after `docker login` didn't work, you can always do it manually:
 ```sh
 docker save --output pocket-daq-area-cvmfs_N22-05-25-cs8.tar pocket-daq-area-cvmfs:N22-05-25-cs8
 ```
@@ -57,8 +72,8 @@ docker load --input pocket-daq-area-cvmfs_N22-05-25-cs8.tar
 and check that docker images is correct (you can check size, and, I've just realised, the `IMAGE ID`):
 ```sh
 docker images
-REPOSITORY                                              TAG             IMAGE ID       CREATED        SIZE
-pocket-daq-area-cvmfs                                   N22-05-25-cs8   3e53688480dc   9 hours ago    1.79GB
+REPOSITORY                   TAG             IMAGE ID       CREATED        SIZE
+pocket-daq-area-cvmfs        N22-05-25-cs8   3e53688480dc   9 hours ago    1.79GB
 ...
 ```
 
@@ -67,14 +82,14 @@ pocket-daq-area-cvmfs                                   N22-05-25-cs8   3e536884
 cd ../../../../ # go back to swdir
 mkdir runarea
 cd runarea
+daqconf_multiru_gen --image  np04docker.cern.ch/dunedaq-local/pocket-daq-area-cvmfs:N22-05-25-cs8 --ers-impl cern --opmon-impl cern daq
+```
+If you didn't manage to upload the image on the repository, you should do:
+```
 daqconf_multiru_gen --image  pocket-daq-area-cvmfs:N22-05-25-cs8 --ers-impl cern --opmon-impl cern daq
 ```
-Where you should rename `pocket-daq-area-cvmfs:N22-05-25-cs8` to whichever image name you have generated.
 
-Then, add some novel data to run on:
-```sh
-curl -o frames.bin -O https://cernbox.cern.ch/index.php/s/7qNnuxD8igDOVJT/download
-```
+In the example above, you should rename `np04docker.cern.ch/dunedaq-local/pocket-daq-area-cvmfs:N22-05-25-cs8` or `pocket-daq-area-cvmfs:N22-05-25-cs8` to whichever image name you have generated.
 
 ### Run nanorc
 ... after unsetting the proxy.
@@ -121,15 +136,12 @@ Go to http://np04-srv-009:3000/ and select your partition on the left.
 
 ## Caveat list by decreasing order of importance:
  - labelling/afinity to assign pod to node needs to be decided.
- - should use the image registry from Bonnie.
  - seems to only work if nanorc runs on `np04-srv-015` (sigh, I've fixed this so many times).
  - image generation doesn't work with `spack` builds.
 
 
 ## "Feature" list:
- - `daq_apps` live in pod (not deployment), but I think k8s still restarts them (there is probably a way for k8s to enforce it doesn't retry).
+ - `daq_apps` live in pod (not deployment), with k8s pod restart policy of "Never".
  - mounts `cvmfs` in the pod (`dunedaq` and `dunedaq-development` if the image has a version that resembles nightly, i.e. starts with N).
- - `daqconf` now transforms `--data-file` and `--output` to **absolute** path, and provides a list of `mount_dirs` into `boot.json`
- - iomanager connections configuration is more complicated than anticipated (incoming connections are not `0.0.0.0`, and unfortunately, this looks more complicated to implement than what I'd want).
  - `boot.json` was changed, because `k8s` won't allow variable expension with curly brackets, it only work with parenthesis, which of course doesn't work with `sshpm`... So now, nanorc is in charge of *all* variable expension.
  - ... Many more to discover...
