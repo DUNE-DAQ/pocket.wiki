@@ -101,9 +101,18 @@ nanorc> boot partition-name
 nanorc> init
 nanorc> [...]
 ```
+
+
 ## K8s dashboard, logs and monitoring
 ### K8s dashboard
 Hop on http://np04-srv-015:31001/ (after setting up web SOCKS proxy to `lxplus` if you are not physically at CERN) to check the status of the cluster. Note you will need to select the partition you fed at `boot`. You'll be able to see if the pods are running or not, and where.
+
+### Log on a node (for whatever reason)
+From `np04-srv-015` do:
+```
+kubectl exec -n plasorak --stdin --tty dataflow0 -- /bin/bash
+```
+to log on the pod which run the dataflow app. The app runs in `/dunedaq/run` (which is where the data file will be too in this particular example).
 
 ### Logs
 To get the log, open a new terminal window on `np04-srv-015`, on which k8s is already installed, and do:
@@ -141,6 +150,7 @@ Go to http://np04-srv-009:3000/ and select your partition on the left.
 
 
 ## "Feature" list:
+ - For now the output data file won't appear on the host, they are found in `/dunedaq/run` of the pod in which dataflow runs.
  - `daq_apps` live in pod (not deployment), with k8s pod restart policy of "Never".
  - mounts `cvmfs` in the pod (`dunedaq` and `dunedaq-development` if the image has a version that resembles nightly, i.e. starts with N).
  - `boot.json` was changed, because `k8s` won't allow variable expension with curly brackets, it only work with parenthesis, which of course doesn't work with `sshpm`... So now, nanorc is in charge of *all* variable expension.
