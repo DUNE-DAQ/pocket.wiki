@@ -30,7 +30,7 @@ git clone https://github.com/DUNE-DAQ/nanorc.git -b plasorak/k8s-np04-cluster
 cd nanorc
 pip install .
 cd ../
-git clone https://github.com/DUNE-DAQ/pocket.git -b plasorak/frames.bin-in-container
+git clone https://github.com/DUNE-DAQ/pocket.git
 ```
 
 ### Build a `daq_app` image and distribute it
