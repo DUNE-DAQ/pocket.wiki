@@ -82,11 +82,11 @@ pocket-daq-area-cvmfs        N22-05-25-cs8   3e53688480dc   9 hours ago    1.79G
 cd ../../../../ # go back to swdir
 mkdir runarea
 cd runarea
-daqconf_multiru_gen --image  np04docker.cern.ch/dunedaq-local/pocket-daq-area-cvmfs:N22-05-25-cs8 --ers-impl cern --opmon-impl cern daq
+daqconf_multiru_gen --image  np04docker.cern.ch/dunedaq-local/pocket-daq-area-cvmfs:N22-05-25-cs8 --host-ru np04-srv-026 --ers-impl cern --opmon-impl cern daq
 ```
 If you didn't manage to upload the image on the repository, you should do:
 ```
-daqconf_multiru_gen --image  pocket-daq-area-cvmfs:N22-05-25-cs8 --ers-impl cern --opmon-impl cern daq
+daqconf_multiru_gen --image  pocket-daq-area-cvmfs:N22-05-25-cs8 --host-ru np04-srv-026 --ers-impl cern --opmon-impl cern daq
 ```
 
 In the example above, you should rename `np04docker.cern.ch/dunedaq-local/pocket-daq-area-cvmfs:N22-05-25-cs8` or `pocket-daq-area-cvmfs:N22-05-25-cs8` to whichever image name you have generated.
@@ -144,7 +144,7 @@ $ kubectl logs dataflow0 -n plasorak --previous
 Go to http://np04-srv-009:3000/ and select your partition on the left.
 
 ## Caveat list by decreasing order of importance:
- - labelling/afinity to assign pod to node needs to be decided.
+ - labelling/affinity to assign pod: readout app is assigned to the node supplied by daqconf (unless that host is `localhost`); other apps have anti-affinity with readout app, which means they won't run on the same node.
  - seems to only work if nanorc runs on `np04-srv-015` (sigh, I've fixed this so many times).
  - image generation doesn't work with `spack` builds.
 
