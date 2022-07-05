@@ -32,7 +32,7 @@ git clone https://github.com/DUNE-DAQ/nanorc.git -b plasorak/pvc-dataflow
 cd nanorc
 pip install .
 cd ../
-git clone https://github.com/DUNE-DAQ/pocket.git -b plasorak/better-image-building
+git clone https://github.com/DUNE-DAQ/pocket.git
 ```
 
 ### Build a `daq_app` image and distribute it
