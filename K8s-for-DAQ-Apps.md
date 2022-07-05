@@ -115,7 +115,7 @@ Hop on http://np04-srv-015:31001/ (after setting up web SOCKS proxy to `lxplus` 
 ### Log on a node (for whatever reason)
 From `np04-srv-015` do:
 ```
-kubectl exec -n plasorak --stdin --tty dataflow0 -- /bin/bash
+kubectl exec -n partition-name --stdin --tty dataflow0 -- /bin/bash
 ```
 to log on the pod which run the dataflow app. The app runs in `/dunedaq/run` (which is where the data file will be too in this particular example).
 
@@ -126,23 +126,22 @@ To get the log, open a new terminal window on `np04-srv-015`, on which k8s is al
 $ kubectl get pods -n partition-name
 ```
 
-Note: `partition-name` is given as a parameter to the nanorc boot command: `boot partition-name`.
-For example, when `partition-name` is "plasorak":
+Note: `partition-name` is given as a parameter to the nanorc command.
 ```sh
-$ kubectl get pods -n plasorak
+$ kubectl get pods -n partition-name
 NAME        READY   STATUS    RESTARTS   AGE
 dataflow0   1/1     Running   0          66s
 ...
 ```
 And you can use the pod name with the `kubectl logs` command:
 ```sh
-$ kubectl logs dataflow0 -n plasorak
+$ kubectl logs dataflow0 -n partition-name
 ```
 
-If by any "chance" something terrible happened with your pod and it core dumped for example, the k8s may either try to restart it, or give up. You can still view the log by doing:
+If by any "chance" something terrible happened with your pod and it core dumped for example, the k8s may either try to restart it, or give up. You can still view the stdout/stderr logs by doing:
 
 ```sh
-$ kubectl logs dataflow0 -n plasorak --previous
+$ kubectl logs dataflow0 -n partition-name --previous
 ```
 
 ### Monitoring and Grafana
