@@ -43,7 +43,7 @@ cd pocket/images/daq_application/daq_area_cvmfs/
 ./build_docker_image username-image-name
 ```
 You should change `username-image-name` to something appropriate containing your username.
-If you get an error message that starts with "Got permission denied while trying to connect to the docker daemon socket", then it is likely that your account is not in the docker group (this can be checked with `groups`). You can ask to be added in #np04-sysadmin, on the DUNE slack workspace.
+If you get an error message that starts with "Got permission denied while trying to connect to the docker daemon socket", then it is likely that your account is not in the docker group (this can be checked with `groups`). You can ask to be added in #np04-sysadmin, on the DUNE slack workspace. You will also need to have the web proxy running: this can be started with `source ~np04daq/bin/web_proxy.sh`
 
 After that, you should be able to see your image:
 ```sh
