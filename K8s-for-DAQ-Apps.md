@@ -100,9 +100,9 @@ In the example above, you should rename `np04docker.cern.ch/dunedaq-local/userna
 ... after unsetting the proxy.
 ```sh
 source ~np04daq/bin/web_proxy.sh -u
-nanorc --pm k8s://np04-srv-015:31000 daq
+nanorc --pm k8s://np04-srv-015:31000 daq partition-name
 nanorc> [...]
-nanorc> boot partition-name
+nanorc> boot
 nanorc> init
 nanorc> [...]
 ```
