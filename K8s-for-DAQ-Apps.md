@@ -34,6 +34,7 @@ pip install .
 cd ../
 git clone https://github.com/DUNE-DAQ/pocket.git
 ```
+It is worth mentioning that the `dbt-workarea-env` command will set up spack, which is the DAQ build system. This makes some alterations to a low-level library in `LD_LIBRARY_PATH`, which can cause some utilities like `ssh`, `nano` and `htop` to not work (you would get a segfault when running them). To fix this, run `LD_LIBRARY_PATH=/lib64 [PROGRAM_NAME]`: this will manually reset the path to what it was before spack was set up. However, this should not be required in order to run any of the commands on this page.
 
 ### Build a `daq_app` image and distribute it
 NOTE: You need to be on `np04-srv-{015,016,026}` for this to work, if you are not, setup the daqenv above from above in the usual way):
