@@ -24,11 +24,11 @@ Note that `pocket` and `nanorc` need no be in sourcecode!
 # cd dunedaq-k8s
 source ~np04daq/bin/web_proxy.sh -p
 cd swdir/sourcecode
-git clone https://github.com/DUNE-DAQ/daqconf.git -b plasorak/k8s-config
+git clone https://github.com/DUNE-DAQ/daqconf.git
 cd ../
 dbt-workarea-env
 dbt-build
-git clone https://github.com/DUNE-DAQ/nanorc.git -b plasorak/pvc-dataflow
+git clone https://github.com/DUNE-DAQ/nanorc.git
 cd nanorc
 pip install .
 cd ../
